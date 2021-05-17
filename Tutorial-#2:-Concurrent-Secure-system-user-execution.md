@@ -40,7 +40,7 @@ initialized which corresponds to user mode.
 Using TamaGo [dma](https://pkg.go.dev/github.com/f-secure-foundry/tamago/dma) package the ELF is placed in physical memory between `appletStart` and `appletStart+appletSize` which is now reserved exclusively for this context and not directly mapped by the Trusted OS
 Go runtime.
 
-Using TamaGo arm package [ConfigureMMU](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm#CPU.ConfigureMMU) function the memory
+Using TamaGo arm package [ConfigureMMU](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm#CPU.ConfigureMMU) function, the memory
 is already flagged with PL0+PL1 privilege level, while the Trusted OS Go runtime remains PL1 only by default.
 
 We can now "run" the applet context to schedule its execution:
