@@ -54,3 +54,7 @@ Example:
 00:00:00        sp:8484ff84   lr:8414b10c   pc:841471b4 spsr:600000df
 00:00:00 PL1 stopped mode:SYS ns:true sp:0x8484ff84 lr:0x8414b10c pc:0x841471b4 err:exception mode MON
 ```
+
+# Next
+
+➞ TODO: TEE Client API
