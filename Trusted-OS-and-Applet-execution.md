@@ -1,5 +1,8 @@
 Let us see how two concurrent TamaGo unikernels can be scheduled in different privilege domains.
 
+> :warning: while in our example the Trusted Applet is also a TamaGo unikernel, it can really be any program capable of running in user
+> mode and implementing GoTEE API, so it could very well be a freestanding C or Rust program.
+
 The [monitor](https://github.com/f-secure-foundry/GoTEE/tree/master/monitor) package provides privileged support for instantiating
 bare metal Go in user mode, while the [applet](https://github.com/f-secure-foundry/GoTEE/tree/master/applet) package provides applet support.
 
@@ -12,9 +15,6 @@ as follows:
 ```
 ta, err := monitor.Load(appletELF, appletStart, appletSize)
 ```
-
-> :warning: while in our example the Trusted Applet is also a TamaGo unikernel, it can really be any program capable of running in user
-> mode and implementing GoTEE API, so it could very well be a freestanding C or Rust program.
 
 The `appletStart` and `appletSize` variables must be set with the physical memory start address and size that we want to assign to the applet, the GoTEE example defines the memory layout [here](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/mem.go).
 
