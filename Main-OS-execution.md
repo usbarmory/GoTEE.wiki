@@ -1,0 +1,56 @@
+The execution of a main "rich" operating system, which co-exists with the Trusted OS and Applet covered earlier, happens in the "normal"
+domain of the secure isolation technology.
+
+In ARM TrustZone the regular OS is launched in NonSecure World, also known as Normal World.
+
+To do so we load the main OS executable just like we did for the Trusted Applet:
+
+```
+os, err := monitor.Load(osELF, NonSecureStart, NonSecureSize)
+```
+
+> :warning: this step does not necessarily need to be performed by the Trusted OS, a first level bootloader could also load the Trusted OS
+> and main OS while booting, without requiring the Trusted OS to do so.
+
+It is important to change the execution context defaults, when loading the main OS, to assign NonSecure and system mode execution:
+
+```
+os.NonSecure = true
+os.SPSR = monitor.SystemMode
+```
+
+Additionally we must grant, or deny, access to hardware peripherals according to our security goals. The GoTEE [example](https://github.com/f-secure-foundry/GoTEE/tree/master/examples) grants access to ARM CPU coprocessors CP10 and CP11, as they are typically
+required, through the [Non-Secure Access Control Register](https://developer.arm.com/documentation/ddi0438/d/System-Control/Register-descriptions/Non-Secure-Access-Control-Register?lang=en):
+
+```
+// grant access to CP10 and CP11
+monitor.NonSecureAccess(1<<11 | 1<<10)
+```
+
+> :warning: the example application does not yet lock down secure hardware peripherals or secure memory/
+
+Once the main OS execution context is set, we can launch it:
+
+```
+run(os, &wg)
+```
+
+The main OS can now yield control back to the Trusted OS with a secure monitor call exception (SMC):
+
+```
+syscall.Monitor()
+```
+
+Example:
+
+```
+00:00:00 PL1 loaded kernel addr:0x84000000 size:3785829 entry:0x8406c6c4
+00:00:00 PL1 starting mode:SYS ns:true  sp:0x00000000 pc:0x8406c6c4
+00:00:00 PL1 tamago/arm (go1.16.4) • system/supervisor (NonSecure World)
+00:00:00        r0:00000000   r1:848220c0   r2:00000001   r3:00000000
+00:00:00        r1:848220c0   r2:00000001   r3:00000000   r4:00000000
+00:00:00        r5:00000000   r6:00000000   r7:00000000   r8:00000007
+00:00:00        r9:0000004b  r10:848000e0  r11:802bd9f0  r12:00000000
+00:00:00        sp:8484ff84   lr:8414b10c   pc:841471b4 spsr:600000df
+00:00:00 PL1 stopped mode:SYS ns:true sp:0x8484ff84 lr:0x8414b10c pc:0x841471b4 err:exception mode MON
+```
