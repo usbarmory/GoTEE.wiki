@@ -95,7 +95,7 @@ syscall.Call("Receiver.Echo", "hello", &res)
 This is a sample run taken from the GoTEE [examples](https://github.com/f-secure-foundry/GoTEE/tree/master/examples) with
 additional debugging to show the JSON-RPC payloads:
 
-```go
+```
 PL0 requests echo via RPC: hello
 PL1 JSON-RPC req: {"method":"Receiver.Echo","params":["hello"],"id":0}
 PL1 JSON-RPC res: {"id":0,"result":"hello","error":null}
