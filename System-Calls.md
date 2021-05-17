@@ -21,7 +21,7 @@ mapped peripherals such as the serial console, this is a privileged operation.
 
 The function is [implemented](https://github.com/f-secure-foundry/GoTEE/blob/master/syscall/syscall.s) as follows:
 
-```
+```go
 // func Print(c byte)
 TEXT ·Print(SB),$0-1
 	MOVW	$const_SYS_WRITE, R0
@@ -37,7 +37,7 @@ supervisor call (`SWI`) is issued.
 
 The Trusted OS can then inspect the registers and take action as done [here](https://github.com/f-secure-foundry/GoTEE/blob/master/monitor/syscall.go):
 
-```
+```go
 	switch num := ctx.R0; num {
 ...
 	case syscall.SYS_WRITE:
@@ -50,7 +50,7 @@ functioning as expected.
 
 The applet package does this automatically [here](https://github.com/f-secure-foundry/GoTEE/blob/master/applet/applet.go):
 
-```
+```go
 //go:linkname printk runtime.printk
 func printk(c byte) {
 	syscall.Print(c)
@@ -70,7 +70,7 @@ The choice of Go RPC interface is to allow easy registration of Trusted OS metho
 
 An example method:
 
-```
+```go
 type Receiver struct{}
 
 func (rcv *Receiver) Echo(in string, out *string) error {
@@ -81,13 +81,13 @@ func (rcv *Receiver) Echo(in string, out *string) error {
 
 Its registration for Trusted Applet use:
 
-```
+```go
 ta.Server.Register(&Receiver{})
 ```
 
 Its invocation within the Trusted Applet:
 
-```
+```go
 var res string
 syscall.Call("Receiver.Echo", "hello", &res)
 ```
@@ -95,7 +95,7 @@ syscall.Call("Receiver.Echo", "hello", &res)
 This is a sample run taken from the GoTEE [examples](https://github.com/f-secure-foundry/GoTEE/tree/master/examples) with
 additional debugging to show the JSON-RPC payloads:
 
-```
+```go
 PL0 requests echo via RPC: hello
 PL1 JSON-RPC req: {"method":"Receiver.Echo","params":["hello"],"id":0}
 PL1 JSON-RPC res: {"id":0,"result":"hello","error":null}
