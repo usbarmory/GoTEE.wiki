@@ -1,4 +1,4 @@
-## Concurrent TamaGo PL0/Pl1 unikernels.
+# Concurrent TamaGo PL0/Pl1 unikernels.
 
 Let us see how two concurrent TamaGo unikernels can be scheduled in different privilege domains.
 
@@ -46,7 +46,24 @@ We can now "run" the applet context to schedule its execution:
 ta.Run()
 ```
 
-This will yield CPU time to the applet until one of the following conditions arises:
+Here we can see the GoTEE [example ta](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/ta.go) running concurrently
+with the Trusted OS:
+
+```
+00:00:00 PL1 starting mode:USR ns:false sp:0x00000000 pc:0x8206dab8
+00:00:00 PL0 tamago/arm (go1.16.4) • TEE user applet (Secure World)
+00:00:00 PL0 obtained 16 random bytes from PL1: 2745e86bd483211a7de9672072b01049
+00:00:00 PL0 requests echo via RPC: hello
+00:00:00 PL0 received echo via RPC: hello
+00:00:00 PL0 will sleep for 5 seconds
+00:00:01 PL1 says 1 missisipi
+...
+00:00:05 PL1 says 5 missisipi
+00:00:05 PL0 says 5 missisipi
+```
+
+Note that on a single core context "concurrent" means that CPU time is yielded back to the Trusted OS in PL1
+until one of the following conditions arises:
 
   * the applet triggers an error exception (e.g. invalid memory access)
   * the applet triggers a supervisor exception (e.g. system call)
@@ -63,7 +80,23 @@ invoked by the applet.
 The GoTEE default system call handler can be overridden by setting `ta.Handler` with a custom function, the TamaGo default
 exception handler can be overridden using the [arm.SetVectorTable](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm#SetVectorTable) function.
 
-This API gives flexibility to the Trusted OS implementor to implement the desired supervision for the trusted applet.
+This API gives flexibility to the Trusted OS implementer to implement the desired supervision for the trusted applet.
+
+The GoTEE [example ta](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/ta.go) triggers an invalid memory access
+to demonstrate its handling, this is what happens:
+
+```
+PL0 is about to read PL1 memory at 0x80010000
+       r0:80010000   r1:828220c0   r2:00000001   r3:00000000
+       r1:828220c0   r2:00000001   r3:00000000   r4:00000000
+       r5:00000000   r6:00000000   r7:00000000   r8:00000007
+       r9:00000037  r10:828000e0  r11:802bd968  r12:00000000
+       sp:8284df2c   lr:8215926c   pc:82011374 spsr:600000d0
+PL1 stopped mode:USR ns:false sp:0x8284df2c lr:0x8215926c pc:0x82011374 err:exception mode ABT
+```
+
+As you can see as soon as the data abort exception is triggered by the trusted applet, which is attempting to read PL1 memory,
+the Trusted OS can inspect the applet state and take action.
 
 # Next
 
