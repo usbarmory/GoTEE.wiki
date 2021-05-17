@@ -40,4 +40,31 @@ Go runtime.
 Using TamaGo arm package [ConfigureMMU](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm#CPU.ConfigureMMU) function the memory
 is already flagged with PL0+PL1 privilege level, while the Trusted OS Go runtime remains PL1 only by default.
 
+We can now "run" the applet context to schedule its execution:
 
+```
+ta.Run()
+```
+
+This will yield CPU time to the applet until one of the following conditions arises:
+
+  * the applet triggers an error exception (e.g. invalid memory access)
+  * the applet triggers a supervisor exception (e.g. system call)
+
+When either of these conditions apply the Trusted OS Go runtime will get the chance to:
+
+  1. schedule goroutines using [runtime.Gosched()](https://golang.org/pkg/runtime/#Gosched)
+  2. serve GoTEE system calls using package [syscall](https://github.com/f-secure-foundry/GoTEE/tree/master/syscall)
+  3. handle exceptions using TamaGo [arm](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm) package handlers
+
+The `Run()` function takes care of all of this automatically, as it will exit only if the `Exit()` GoTEE system call is
+invoked by the applet.
+
+The GoTEE default system call handler can be overridden by setting `ta.Handler` with a custom function, the TamaGo default
+exception handler can be overridden using the [arm.SetVectorTable](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm#SetVectorTable) function.
+
+This API gives flexibility to the Trusted OS implementor to implement the desired supervision for the trusted applet.
+
+# Next
+
+➞ [System Calls](https://github.com/f-secure-foundry/GoTEE/wiki/Tutorial:-System-Calls)
