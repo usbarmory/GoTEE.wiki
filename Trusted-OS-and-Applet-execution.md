@@ -101,4 +101,4 @@ the Trusted OS can inspect the applet state and take action.
 
 # Next
 
-➞ [System Calls](https://github.com/f-secure-foundry/GoTEE/wiki/Tutorial:-System-Calls)
+➞ [System Calls](https://github.com/f-secure-foundry/GoTEE/wiki/System-Calls)
