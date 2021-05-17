@@ -57,11 +57,10 @@ Some of the reasons behind the need for applets are:
 
   2. allowing an Open Source TEE framework to run closed applets deployed as binary blobs;
 
-We believe that using a high level language such as Go mostly mitigates the concerns behind 1., as applets and Trusted OS can potentially
-co-exist freely as imported libraries within the same execution context.
+We believe that using a high level language such as Go mostly mitigates the concerns behind reason #1, as applets and Trusted OS can  co-exist freely as imported libraries within the same execution context, with much convenience and simplicity over a much reduced, compared to C applets, security concern.
 
-Regardless of this aspect, and skipping any philosophical debate on 2., we think it is a useful exercise to have a bare metal Go framework
-that allows this architecture.
+Regardless of this aspect, and avoiding any philosophical debate on reason #2, TamaGo and GoTEE allow flexibility in implementing most
+desired scenarios.
 
 # Next
 
