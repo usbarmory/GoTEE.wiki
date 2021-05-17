@@ -5,6 +5,8 @@ to allow multiple isolated execution domains under a trusted [TamaGo](https://gi
 
 The tutorial is based on the [GoTEE example application](https://github.com/f-secure-foundry/GoTEE/tree/master/examples).
 
+> :warning: this tutorial is a work-in-progress
+
 1. [Introduction](https://github.com/f-secure-foundry/GoTEE/wiki/Tutorial-%231:-Introduction)  
-2. [Concurrent secure system/user unikernels](https://github.com/f-secure-foundry/GoTEE/wiki/Tutorial-%232:-Instantiating-concurrent-Secure-PL1-PL0-Go-unikernels)
+2. [Concurrent secure system/user execution](https://github.com/f-secure-foundry/GoTEE/wiki/Tutorial-%232:-Instantiating-concurrent-Secure-PL1-PL0-Go-unikernels)
 3. [System Calls](https://github.com/f-secure-foundry/GoTEE/wiki/Tutorial:-System-Calls)
