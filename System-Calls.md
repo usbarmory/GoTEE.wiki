@@ -48,7 +48,7 @@ In TamaGo unikernels the `printk` function must be defined to allow any write to
 TamaGo unikernel simply needs to map the `Print()` system call to the `printk` function to have all Go `fmt.Print`, `log.Print` and similar
 functioning as expected.
 
-The [applet] package does this automatically [here](https://github.com/f-secure-foundry/GoTEE/blob/master/applet/applet.go):
+The applet package does this automatically [here](https://github.com/f-secure-foundry/GoTEE/blob/master/applet/applet.go):
 
 ```
 //go:linkname printk runtime.printk
