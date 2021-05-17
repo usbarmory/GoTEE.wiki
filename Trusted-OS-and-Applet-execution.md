@@ -12,7 +12,7 @@ the "Trusted Applet", both running in TrustZone Secure World.
 Let us assume that our Trusted OS has the Trusted Applet ELF binary somewhere in memory, we can load it
 as follows:
 
-```
+```go
 ta, err := monitor.Load(appletELF, appletStart, appletSize)
 ```
 
@@ -43,7 +43,7 @@ is already flagged with PL0+PL1 privilege level, while the Trusted OS Go runtime
 
 We can now "run" the applet context to schedule its execution:
 
-```
+```go
 ta.Run()
 ```
 
