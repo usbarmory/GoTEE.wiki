@@ -1,4 +1,4 @@
-# Concurrent TamaGo PL0/Pl1 unikernels.
+# Trusted OS / Trusted Applet execution
 
 Let us see how two concurrent TamaGo unikernels can be scheduled in different privilege domains.
 

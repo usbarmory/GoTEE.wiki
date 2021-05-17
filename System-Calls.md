@@ -101,3 +101,7 @@ PL1 JSON-RPC req: {"method":"Receiver.Echo","params":["hello"],"id":0}
 PL1 JSON-RPC res: {"id":0,"result":"hello","error":null}
 PL0 received echo via RPC: hello
 ```
+
+# Next
+
+➞ [Main OS execution](https://github.com/f-secure-foundry/GoTEE/wiki/Main-OS-execution)

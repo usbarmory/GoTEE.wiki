@@ -65,4 +65,4 @@ that allows this architecture.
 
 # Next
 
-➞ [Instantiating concurrent Secure PL1 PL0 Go unikernels](https://github.com/f-secure-foundry/GoTEE/wiki/Tutorial:-Instantiating-concurrent-Secure-PL1-PL0-Go-unikernels)
+➞ [Trusted OS and Applet execution](https://github.com/f-secure-foundry/GoTEE/wiki/Trusted-OS-and-Applet-execution)
