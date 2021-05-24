@@ -6,7 +6,7 @@ In ARM TrustZone the regular OS (or its bootloader) is launched in NonSecure Wor
 To do so we load the executable just like we did for the Trusted Applet:
 
 ```go
-os, err := monitor.Load(osELF, nonSecureStart, nonSecureSize)
+os, err := monitor.Load(osELF, nonSecureStart, nonSecureSize, false)
 ```
 
 > :warning: this step does not necessarily need to be performed by the Trusted OS, a first level bootloader could also load the Trusted OS
@@ -16,7 +16,8 @@ os, err := monitor.Load(osELF, nonSecureStart, nonSecureSize)
 
 The `nonSecureStart` and `nonSecureSize` variables must be set with the physical memory start address and size that we want to assign to the main OS, the GoTEE example defines the memory layout [here](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/mem.go).
 
-It is important to change the execution context defaults to assign NonSecure and system mode execution:
+The boolean argument requests non-secure execution (TrustZone Normal World), this will automatically assign the following
+attributes in the resulting execution context:
 
 ```go
 os.NonSecure = true
@@ -31,12 +32,26 @@ required, through the [Non-Secure Access Control Register](https://developer.arm
 monitor.NonSecureAccess(1<<11 | 1<<10)
 ```
 
-> :warning: the example application does not yet lock down secure hardware peripherals or secure memory.
+While co-processor access can be changed through ARM standard registers, the peripheral access control is SoC specific and therefore
+will change depending on the specific SoC IPs involved.
+
+On the NXP i.MX6 series peripheral access is mediated by the Central Security Unity (CSU), the TamaGo [csu](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/csu/csl.go) package provides an API for its re-configuration. By default the CSU sets Secure World
+exclusive access to all peripherals, the example code opens it up as follows:
+
+```go
+// grant NonSecure access to all peripherals
+	for i := 0; i < 39; i++ {
+		csu.SetSecurityLevel(i, csu.SEC_LEVEL_0, csu.SEC_LEVEL_0)
+		csu.LockSecurityLevel(i)
+	}
+```
+
+> :warning: valid TrustZone uses almost certainly require locking down some peripherals (TODO: lockdown example)
 
 Once the NonSecure execution context is set, we can launch it:
 
 ```go
-run(os, &wg)
+os.Run()
 ```
 
 The main OS can now yield control back to the Trusted OS with a secure monitor call exception (SMC):
