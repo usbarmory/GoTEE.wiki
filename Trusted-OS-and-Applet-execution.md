@@ -13,11 +13,13 @@ Let us assume that our Trusted OS has the Trusted Applet ELF binary somewhere in
 as follows:
 
 ```go
-ta, err := monitor.Load(appletELF, appletStart, appletSize)
+ta, err := monitor.Load(appletELF, appletStart, appletSize, true)
 ```
 
 The `appletStart` and `appletSize` variables must be set with the physical memory start address and size that we want to assign to the applet, the GoTEE example defines the memory layout [here](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/mem.go).
 
+The boolean argument requests a secure execution context (TrustZone Secure World).
+ 
 The returned `ta` is a [monitor.ExecCtx](https://github.com/f-secure-foundry/GoTEE/blob/master/monitor/exec.go) structure which holds
 the entire execution context state.
 
