@@ -68,6 +68,7 @@ until one of the following conditions arises:
 
   * the applet triggers an error exception (e.g. invalid memory access)
   * the applet triggers a supervisor exception (e.g. system call)
+  * a hardware interrupt is received
 
 When either of these conditions apply the Trusted OS Go runtime will get the chance to:
 

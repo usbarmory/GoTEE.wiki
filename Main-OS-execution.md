@@ -29,7 +29,7 @@ required, through the [Non-Secure Access Control Register](https://developer.arm
 monitor.NonSecureAccess(1<<11 | 1<<10)
 ```
 
-> :warning: the example application does not yet lock down secure hardware peripherals or secure memory/
+> :warning: the example application does not yet lock down secure hardware peripherals or secure memory.
 
 Once the main OS execution context is set, we can launch it:
 
