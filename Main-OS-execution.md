@@ -40,10 +40,10 @@ exclusive access to all peripherals, the example code opens it up as follows:
 
 ```go
 // grant NonSecure access to all peripherals
-	for i := 0; i < 39; i++ {
-		csu.SetSecurityLevel(i, csu.SEC_LEVEL_0, csu.SEC_LEVEL_0)
-		csu.LockSecurityLevel(i)
-	}
+for i := 0; i < 39; i++ {
+	csu.SetSecurityLevel(i, csu.SEC_LEVEL_0, csu.SEC_LEVEL_0)
+	csu.LockSecurityLevel(i)
+}
 ```
 
 > :warning: valid TrustZone uses almost certainly require locking down some peripherals (TODO: lockdown example)
