@@ -48,6 +48,12 @@ for i := 0; i < 39; i++ {
 
 > :warning: valid TrustZone uses almost certainly require locking down some peripherals (TODO: lockdown example)
 
+Finally we need to protect Secure World exclusive memory from any access from Normal World, the NXP i.MX6 features ARM [TZASC](http://www.droid-developers.org/images/7/78/Trustzone_pl380.pdf), the TamaGo [tzasc](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/tzasc/tzasc.go) package provides an API for its re-configuration. By default the TZASC sets Secure World exclusive access to the entire memory (region 0), the example code allows Normal World access to the memory region assigned to its execution context:
+
+```go
+tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
+```
+
 Once the NonSecure execution context is set, we can launch it:
 
 ```go
