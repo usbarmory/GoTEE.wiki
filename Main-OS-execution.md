@@ -41,8 +41,7 @@ exclusive access to all peripherals, the example code opens it up as follows:
 ```go
 // grant NonSecure access to all peripherals
 for i := 0; i < 39; i++ {
-	csu.SetSecurityLevel(i, csu.SEC_LEVEL_0, csu.SEC_LEVEL_0)
-	csu.LockSecurityLevel(i)
+	csu.SetSecurityLevel(i, csu.SEC_LEVEL_0, csu.SEC_LEVEL_0, true)
 }
 ```
 
