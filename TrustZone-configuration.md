@@ -3,3 +3,8 @@ The [previous tutorial](https://github.com/f-secure-foundry/GoTEE/wiki/Main-OS-e
 We now explore the required TrustZone protections to protect Secure World in full.
 
 TODO
+
+# Next
+
+➞ TODO: TEE Client API
+
