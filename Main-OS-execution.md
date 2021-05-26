@@ -103,4 +103,4 @@ Example:
 
 # Next
 
-➞ TODO: TEE Client API
+➞ [TrustZone configuration](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
