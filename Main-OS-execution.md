@@ -58,7 +58,7 @@ for i := 0; i < 39; i++ {
 ```
 
 > :warning: valid TrustZone uses almost certainly require locking down some
-> peripherals, see the [next > tutorial](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
+> peripherals, see the [next tutorial](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
 > for an example.
 
 Finally we need to protect Secure World exclusive memory from any access from
