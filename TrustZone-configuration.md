@@ -1,6 +1,7 @@
 The [previous tutorial](https://github.com/f-secure-foundry/GoTEE/wiki/Main-OS-execution)
 covers load and execution of code in TrustZone NonSecure World without any
-specific restrictions.
+specific restrictions, accomplishing the bare minimum required for working (but
+unsafe) NonSecure execution.
 
 We now fully explore TrustZone protections to ensure isolation of the Secure
 World execution context.
@@ -16,41 +17,36 @@ The "Secure World" holds a secure execution context which is meant to performed
 sensitive operations and handle data which is not meant to be ever seen by the
 "Normal World" (or NonSecure World).
 
-This domain separation is achieved by propagating the `NS` bit throughout the
-system, whether at CPU level or peripheral access.
+This domain separation is achieved by propagating the `NS` (NonSecure) bit
+throughout the system at both CPU core level and peripheral level.
 
-Example use cases for TZ include protected encryption/decryption operations (to
-prevent main OS from ever seeing the key, such as in DRM uses).
+Example use cases for TrustZone include protected encryption/decryption
+operations (to prevent main OS from ever seeing the key, such as in DRM uses).
 
-The enforcement of TZ security happens fundamentally at two levels:
+The enforcement of TrustZone security happens fundamentally at two levels:
 
-  * CPU support: this represents a standardized support which is part of the
-    ARM core architecture and is identical to all cores sharing the same
+  * ARM core support: this represents a standardized layer, part of the
+    ARM core architecture and identical to all cores sharing the same
     instruction set and featuring ARM security extensions.
 
-  * Peripheral support: this is vendor specific support which changes on each
-    System-on-Chip (SoC) series.
+  * Peripheral support: this is a vendor specific implementation which changes
+    across vendors and even System-on-Chips (SoCs) of the same family.
 
-# CPU support
+# ARM core support
 
 The GoTEE execution context, implemented by the
-[monitor](https://github.com/f-secure-foundry/GoTEE/tree/master/monitor)
-package, provides TZ CPU support.
+[monitor](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor)
+package, provides TrustZone configuration support for the CPU.
 
-An execution context must be flagged as NonSecure at load time, when loading a
-NonSecure OS:
+To [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load)
+a NonSecure execution context the `false` boolean argument must be set:
 
 ```go
 os, err := monitor.Load(osELF, nonSecureStart, nonSecureSize, false)
 ```
 
-The boolean argument requests NonSecure execution (TrustZone Normal World), it
-also automatically assigns system mode to the execution context processor
-state:
-
-```go
-os.SPSR = monitor.SystemMode
-```
+When loading the execution context as NonSecure the processor state is
+automatically assigned to system mode.
 
 If ARM co-processor access is required in NonSecure World, it can be allowed through the
 [Non-Secure Access Control Register](https://developer.arm.com/documentation/ddi0438/d/System-Control/Register-descriptions/Non-Secure-Access-Control-Register?lang=en):
@@ -60,14 +56,17 @@ If ARM co-processor access is required in NonSecure World, it can be allowed thr
 monitor.NonSecureAccess(1<<11 | 1<<10)
 ```
 
-This execution context, when executed with `os.Run()` will now start in
-NonSecure World. The context will yield back to the Trusted OS in Secure World
-if one of the following conditions arises:
+This execution context, when executed with
+[Run](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Run)
+will start in NonSecure World.
+
+The context will yield back to the Trusted OS in Secure World if one of the
+following conditions arises:
 
   * the NonSecure triggers a monitor exception
-  * a secure hardware interrupt is received (e.g. TZ aware timer)
+  * a secure hardware interrupt is received (e.g. TrustZone aware timer)
 
-# Peripheral support: NXP i.MX6
+# Peripheral support: NXP i.MX6 family
 
 On the NXP i.MX6 series peripheral access is controlled by the following
 components:
@@ -92,22 +91,21 @@ components:
   * The TrustZone Watchdog (TZ WDOG) allows forced switching from NonSecure
     World to Secure World, to prevent Denial-of-Service scenarios.
 
-## CSU
+## Central Security Unit (CSU)
 
-The TamaGo [csu](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/csu)
-package provides functions for CSU re-configuration.
+The TamaGo [csu](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu)
+package provides support for CSU re-configuration.
 
 A list of available peripherals is available in csu package
 [constants](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/csu/const.go).
 
 The Config Security Level (CSL) defines restrictions for accessing individual
-(or groups of) peripherals.
+(or groups of) peripherals (e.g. whether a peripheral can be accessed from
+NonSecure World), it can be set with
+[SetSecurityLevel](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#SetSecurityLevel)
+for a specific peripheral identifier and slave index.
 
-The `SetSecurityLevel` function sets the security level for a peripheral
-identified by its group identifier and slave index (e.g. whether a peripheral
-can be accessed from NonSecure World).
-
-Typically NonSecure access is granted to all available peripherals before
+Typically a NonSecure CSL is granted to all available peripherals before
 further restrictions are set:
 
 ```go
@@ -118,10 +116,12 @@ for i := csu.CSL_MIN; i <= csu.CSL_MAX; i++ {
 }
 ```
 
-The `SetAccess` function sets the security access (SA) of a master (e.g.
-whether a peripheral makes accesses as Secure or NonSecure).
+The Security Access (SA) defines the master security policy (e.g.
+whether a peripheral makes accesses as Secure or NonSecure), it can be set with
+[SetAccess](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#SetAccess)
+for a specific peripheral group.
 
-Typically NonSecure policy is granted to all available peripherals, with the
+Typically a NonSecure SA is granted to all available peripherals, with the
 exception of the ARM core, before further allowances are set:
 
 ```go
@@ -143,9 +143,9 @@ NXP i.MX6 at minimum the following peripherals must be protected:
   * The TZASC (see next section) as it controls external memory protection and
     might be re-configured if it has not been locked down at first configuration.
 
-As an additional example we restrict
-[DCP](https://github.com/f-secure-foundry/mxs-dcp) access, to allow
-device-unique key derivation and use only within Secure World.
+As an additional example for the i.MX6ULZ we restrict
+[DCP](https://github.com/f-secure-foundry/mxs-dcp) access, to restrict
+device-unique key derivation only within Secure World.
 
 To prevent NonSecure access to these peripherals we re-configure them with
 security level 4 (exclusive Secure World R/W access):
@@ -159,8 +159,8 @@ csu.SetSecurityLevel(16, 1, csu.SEC_LEVEL_4, false)
 csu.SetSecurityLevel(43, 0, csu.SEC_LEVEL_4, false)
 ```
 
-Finally we must set the SA for the DCP, as it requires to perform DMA of
-input/output data buffers in Secure World.
+Finally we must set the SA for the DCP, as we want it to perform DMA of
+input/output data buffers located in Secure World memory.
 
 ```go
 csu.SetAccess(14, true, false)
@@ -168,11 +168,11 @@ csu.SetAccess(14, true, false)
 
 ## TZASC
 
-The TamaGo [tzasc](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/tzasc/tzasc.go)
-package provides an API for TZASC re-configuration.
+The TamaGo [tzasc](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/tzasc)
+package provides support for TZASC re-configuration.
 
 By default the TZASC sets Secure World exclusive access to the entire memory
-(region 0), NonSecure World access must be allowed to its assigned memory
+(region 0), NonSecure World access must be allowed to the Main OS assigned memory
 region:
 
 ```go
@@ -189,6 +189,9 @@ In TamaGo the internal RAM is used only as default DMA area, rather than
 re-configuring the OCRAM we can simply re-assign the DMA area to external
 memory already protected by the TZASC.
 
+The GoTEE example does so with this memory layout
+[here](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/mem.go):
+
 ```go
  dma.Init(dmaStart, dmaSize)
 ```
@@ -197,7 +200,8 @@ memory already protected by the TZASC.
 
 The GoTEE [examples](https://github.com/f-secure-foundry/GoTEE/blob/master/examples),
 when launched on real hardware such as the [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki),
-demonstrate behaviour before and after TrustZone restrictions are in place.
+implement the restrictions shown in this tutorial and demonstrates NonSecure
+operation before and after TrustZone restrictions are in effect.
 
 The sequence of events is as follows:
 

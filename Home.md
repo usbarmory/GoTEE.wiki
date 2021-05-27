@@ -1,4 +1,5 @@
-# Introduction
+Introduction
+============
 
 The GoTEE frameworks implements concurrent instantiation of
 [TamaGo](https://github.com/f-secure-foundry/tamago) based unikernels in
@@ -15,15 +16,28 @@ A compatibility layer for
 is planned, allowing execution of/as [OP-TEE](https://www.op-tee.org/)
 compatible applets.
 
-# Examples
+Supported hardware
+==================
+
+The following table summarizes currently supported SoCs and boards.
+
+| SoC           | Board                                                                                                                                                                                | SoC package                                                                   | Board package                                                                                          |
+|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| NXP i.MX6ULZ  | [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki)                                                                                                               | [imx6](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6)       | [usbarmory/mark-two](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory)  |
+| NXP i.MX6ULL  | [MCIMX6ULL-EVK](https://www.nxp.com/design/development-boards/i-mx-evaluation-and-development-boards/evaluation-kit-for-the-i-mx-6ull-and-6ulz-applications-processor:MCIMX6ULL-EVK) | [imx6](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6)       | [mx6ullevk](https://github.com/f-secure-foundry/tamago/tree/master/board/nxp/mx6ullevk)                |
+
+Examples
+========
 
 See the [examples](https://github.com/f-secure-foundry/GoTEE/tree/master/examples) directory and the [README](https://github.com/f-secure-foundry/GoTEE/blob/master/README.md) for compilation/execution instructions.
 
-# GoTEE API
+GoTEE API
+=========
 
 The GoTEE package API documentation can be found on [pkg.go.dev](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE).
 
-# Tutorial
+Tutorial
+========
 
 This tutorial introduces the API implemented by the [GoTEE](https://github.com/f-secure-foundry/GoTEE) project
 which allows multiple execution domains under a trusted [TamaGo](https://github.com/f-secure-foundry/tamago) unikernel.
@@ -36,7 +50,8 @@ The tutorial reflects the [GoTEE examples](https://github.com/f-secure-foundry/G
 4. [Main OS execution](https://github.com/f-secure-foundry/GoTEE/wiki/Main-OS-execution)
 5. [TrustZone configuration](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
 
-# License
+License
+=======
 
 Copyright (c) F-Secure Corporation
 
