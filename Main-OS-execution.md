@@ -19,11 +19,11 @@ physical memory start address and size that we want to assign to the main OS,
 the GoTEE example defines the memory layout
 [here](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/mem.go).
 
-The boolean argument requests non-secure execution (TrustZone Normal World), this will automatically assign the following
-attributes in the resulting execution context:
+The boolean argument requests NonSecure execution (TrustZone Normal World), it
+also automatically assigns system mode to the execution context processor
+state:
 
 ```go
-os.NonSecure = true
 os.SPSR = monitor.SystemMode
 ```
 
@@ -51,7 +51,7 @@ as follows:
 
 ```go
 // grant NonSecure access to all peripherals
-for i := 0; i < 39; i++ {
+for i := csu.CSL_MIN; i < csu.CSL_MAX; i++ {
 	csu.SetSecurityLevel(i, 0, csu.SEC_LEVEL_0, false)
 	csu.SetSecurityLevel(i, 1, csu.SEC_LEVEL_0, false)
 }
@@ -59,7 +59,7 @@ for i := 0; i < 39; i++ {
 
 > :warning: valid TrustZone uses almost certainly require locking down some
 > peripherals, see the [next tutorial](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
-> for an example.
+> for a detailed example.
 
 Finally we need to protect Secure World exclusive memory from any access from
 Normal World, the NXP i.MX6 features the ARM
