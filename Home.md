@@ -50,6 +50,15 @@ The tutorial reflects the [GoTEE examples](https://github.com/f-secure-foundry/G
 4. [Main OS execution](https://github.com/f-secure-foundry/GoTEE/wiki/Main-OS-execution)
 5. [TrustZone configuration](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
 
+Authors
+=======
+
+Andrea Barisani  
+andrea.barisani@f-secure.com | andrea@inversepath.com  
+
+Andrej Rosano  
+andrej.rosano@f-secure.com | andrej@inversepath.com  
+
 License
 =======
 
