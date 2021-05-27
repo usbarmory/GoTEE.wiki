@@ -15,8 +15,9 @@ We call the privileged unikernel the "Trusted OS", running in privileged modes
 (PL1) while the unprivileged (PL0) unikernel is known as the "Trusted Applet",
 both are meant to run in TrustZone Secure World.
 
-Let us assume that our Trusted OS already loaded the Trusted Applet ELF binary
-in memory, we can create an execution context for it as follows:
+Let us assume that our Trusted OS already has the Trusted Applet ELF binary in
+memory, we can [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load).
+it in an execution context as follows:
 
 ```go
 ta, err := monitor.Load(appletELF, appletStart, appletSize, true)
@@ -38,11 +39,11 @@ We can invoke [Print](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monit
 to see the initial applet state:
 
 ```
-        r0:00000000   r1:00000000   r2:00000000   r3:00000000
-        r1:00000000   r2:00000000   r3:00000000   r4:00000000
-        r5:00000000   r6:00000000   r7:00000000   r8:00000000
-        r9:00000000  r10:00000000  r11:00000000  r12:00000000
-        sp:00000000   lr:00000000   pc:8206dab8 spsr:000001d0
+r0:00000000   r1:00000000   r2:00000000   r3:00000000
+r1:00000000   r2:00000000   r3:00000000   r4:00000000
+r5:00000000   r6:00000000   r7:00000000   r8:00000000
+r9:00000000  r10:00000000  r11:00000000  r12:00000000
+sp:00000000   lr:00000000   pc:8206dab8 spsr:000001d0
 ```
 
 As expected all user registers are blank at the beginning, while the program
