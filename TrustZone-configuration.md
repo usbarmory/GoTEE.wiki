@@ -117,7 +117,7 @@ for i := csu.CSL_MIN; i <= csu.CSL_MAX; i++ {
 ```
 
 The Security Access (SA) defines the master security policy (e.g.
-whether a peripheral makes accesses as Secure or NonSecure), it can be set with
+whether a peripheral makes bus accesses as Secure or NonSecure), it can be set with
 [SetAccess](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#SetAccess)
 for a specific peripheral group.
 
@@ -156,7 +156,7 @@ csu.SetSecurityLevel(13, 0, csu.SEC_LEVEL_4, false)
 // restrict TZASC
 csu.SetSecurityLevel(16, 1, csu.SEC_LEVEL_4, false)
 // restrict DCP
-csu.SetSecurityLevel(43, 0, csu.SEC_LEVEL_4, false)
+csu.SetSecurityLevel(34, 0, csu.SEC_LEVEL_4, false)
 ```
 
 Finally we must set the SA for the DCP, as we want it to perform DMA of
@@ -216,7 +216,7 @@ The sequence of events is as follows:
   4. The Trusted Applet (S) issues GoTEE system calls to obtain random numbers
      and perform an RPC call.
 
-  5. The Trusted Applet (S) attempts to read privileged Main OS (S) memory,
+  5. The Trusted Applet (S) attempts to read privileged Trusted OS (S) memory,
      it fails and triggers a data abort exception
 
   6. The Trusted OS (S) re-launches the Main OS (NS) with TrustZone
