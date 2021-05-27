@@ -35,3 +35,17 @@ The tutorial reflects the [GoTEE examples](https://github.com/f-secure-foundry/G
 3. [System Calls](https://github.com/f-secure-foundry/GoTEE/wiki/System-Calls)  
 4. [Main OS execution](https://github.com/f-secure-foundry/GoTEE/wiki/Main-OS-execution)
 5. [TrustZone configuration](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
+
+# License
+
+Copyright (c) F-Secure Corporation
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation under version 3 of the License.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+See accompanying LICENSE file for full details.
