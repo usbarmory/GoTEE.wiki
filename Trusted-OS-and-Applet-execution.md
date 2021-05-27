@@ -2,8 +2,8 @@ Let us see how two concurrent TamaGo unikernels can be scheduled in domains of
 different privilege level.
 
 > :warning: while in our example the Trusted Applet is also a TamaGo unikernel,
-> it can really be any program capable of running in user mode and implementing
-> GoTEE API, such as freestanding C or Rust program.
+> it can be any application capable of running in user mode and implementing
+> GoTEE API, such as freestanding C or Rust programs.
 
 The [monitor](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor)
 package provides privileged support for instantiating bare metal Go in user
