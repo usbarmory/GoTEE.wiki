@@ -16,6 +16,8 @@ A compatibility layer for
 is planned, allowing execution of/as [OP-TEE](https://www.op-tee.org/)
 compatible applets.
 
+<img src="https://github.com/f-secure-foundry/GoTEE/wiki/images/diagram.jpg" width="350">
+
 Tutorial
 ========
 
