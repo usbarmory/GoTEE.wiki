@@ -158,10 +158,14 @@ security level 4 (exclusive Secure World R/W access):
 ```go
 // restrict ROMCP
 csu.SetSecurityLevel(13, 0, csu.SEC_LEVEL_4, false)
+
 // restrict TZASC
 csu.SetSecurityLevel(16, 1, csu.SEC_LEVEL_4, false)
-// restrict LEDs (GPIO4)
+
+// restrict LEDs (GPIO4, IOMUXC)
 csu.SetSecurityLevel(2, 1, csu.SEC_LEVEL_4, false)
+csu.SetSecurityLevel(6, 1, csu.SEC_LEVEL_4, false)
+
 // restrict DCP
 csu.SetSecurityLevel(34, 0, csu.SEC_LEVEL_4, false)
 ```
@@ -258,7 +262,7 @@ Example:
 00:00:00 PL0 requests echo via RPC: hello
 00:00:00 PL0 received echo via RPC: hello
 ...
-00:00:05 PL0 is about to read PL1 memory at 0x80010000
+00:00:05 PL0 is about to read PL1 Secure World memory at 0x80010000
 00:00:05 	r0:80010000   r1:828220c0   r2:80010000   r3:00000000
 00:00:05 	r1:828220c0   r2:80010000   r3:00000000   r4:00000000
 00:00:05 	r5:00000000   r6:00000000   r7:00000000   r8:00000007
