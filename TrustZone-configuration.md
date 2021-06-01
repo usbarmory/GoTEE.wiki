@@ -143,9 +143,14 @@ NXP i.MX6 at minimum the following peripherals must be protected:
   * The TZASC (see next section) as it controls external memory protection and
     might be re-configured if it has not been locked down at first configuration.
 
-As an additional example for the i.MX6ULZ we restrict
-[DCP](https://github.com/f-secure-foundry/mxs-dcp) access, to restrict
+As an additional example for the i.MX6ULZ we restrict GPIO4 as well as
+[DCP](https://github.com/f-secure-foundry/mxs-dcp) access, to restrict LED use and
 device-unique key derivation only within Secure World.
+
+> :warning: restricting visual feedback, such as LEDs, to Secure World is a convenient way
+> to ensure to the user that some action is taking place securely. An example application is
+> secure input (e.g. PIN/passphrase) prompt by Secure World, to exclude any "phishing" by
+> malicious NonSecure code.
 
 To prevent NonSecure access to these peripherals we re-configure them with
 security level 4 (exclusive Secure World R/W access):
@@ -155,6 +160,8 @@ security level 4 (exclusive Secure World R/W access):
 csu.SetSecurityLevel(13, 0, csu.SEC_LEVEL_4, false)
 // restrict TZASC
 csu.SetSecurityLevel(16, 1, csu.SEC_LEVEL_4, false)
+// restrict LEDs (GPIO4)
+csu.SetSecurityLevel(2, 1, csu.SEC_LEVEL_4, false)
 // restrict DCP
 csu.SetSecurityLevel(34, 0, csu.SEC_LEVEL_4, false)
 ```
