@@ -53,7 +53,7 @@ If ARM co-processor access is required in NonSecure World, it can be allowed thr
 
 ```go
 // grant access to CP10 and CP11
-monitor.NonSecureAccess(1<<11 | 1<<10)
+imx6.CPU.NonSecureAccessControl(1<<11 | 1<<10)
 ```
 
 This execution context, when executed with

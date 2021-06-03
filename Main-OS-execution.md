@@ -49,7 +49,7 @@ required for FPU operation, through the [Non-Secure Access Control Register](htt
 
 ```go
 // grant access to CP10 and CP11
-monitor.NonSecureAccess(1<<11 | 1<<10)
+imx6.CPU.NonSecureAccessControl(1<<11 | 1<<10)
 ```
 
 While co-processor access can be changed through ARM standard registers, the
