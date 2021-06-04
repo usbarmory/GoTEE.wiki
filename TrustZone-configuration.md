@@ -97,7 +97,7 @@ The TamaGo [csu](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/
 package provides support for CSU re-configuration.
 
 A list of available peripherals is available in csu package
-[constants](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/csu/const.go).
+[constants](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#pkg-constants).
 
 The Config Security Level (CSL) defines restrictions for accessing individual
 (or groups of) peripherals (e.g. whether a peripheral can be accessed from
