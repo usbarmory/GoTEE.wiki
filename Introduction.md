@@ -3,7 +3,7 @@
 This tutorial demonstrates concurrent instantiation of
 [TamaGo](https://github.com/f-secure-foundry/tamago) based unikernels in
 privileged and unprivileged modes, interacting with each other through monitor
-mode and custom system calls
+mode and custom system calls.
 
 The shown API is exposed by [GoTEE](https://github.com/f-secure-foundry/GoTEE) to
 allow implementation of pure Go Trusted Execution Environments (TEE), bringing
