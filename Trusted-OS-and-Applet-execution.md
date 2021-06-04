@@ -104,7 +104,7 @@ GoTEE system call is invoked.
 
 The GoTEE default system call handler can be overridden by setting the
 overriding the execution context
-[Handler](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx)
+[handler](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx)
 with a custom function.
 
 Additionally the TamaGo default exception handler can be overridden
