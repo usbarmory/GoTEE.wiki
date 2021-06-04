@@ -46,7 +46,7 @@ The system call constant is placed in register r0 while the single byte
 character to be printed is placed in r1, after this is done the supervisor call
 (`SWI`) is issued.
 
-The Trusted OS can then inspect the registers and take action as done [here](https://github.com/f-secure-foundry/GoTEE/blob/master/monitor/syscall.go):
+The Trusted OS can then inspect the registers and take action as done [here](https://github.com/f-secure-foundry/GoTEE/blob/master/monitor/handler.go):
 
 ```go
 	switch num := ctx.R0; num {
