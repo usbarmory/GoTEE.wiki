@@ -72,9 +72,7 @@ func printk(c byte) {
 ```
 
 The same approach is used for getting random data or CPU ticks (e.g. timers),
-all of this is automatically taken care of when importing the
-[applet](https://github.com/f-secure-foundry/GoTEE/blob/master/applet/applet.go)
-package.
+all of this is automatically taken care of when importing the applet package.
 
 # Example: RPC
 
