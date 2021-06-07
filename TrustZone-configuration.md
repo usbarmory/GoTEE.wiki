@@ -121,15 +121,12 @@ whether a peripheral makes bus accesses as Secure or NonSecure), it can be set w
 [SetAccess](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#SetAccess)
 for a specific peripheral group.
 
-Typically a NonSecure SA is granted to all available peripherals, with the
-exception of the ARM core, before further allowances are set:
+Typically a NonSecure SA is granted to all available peripherals before further
+allowances are set:
 
 ```go
-// set Cortex-A7 master to Secure
-csu.SetAccess(0, true, false)
-
 // set all remaining masters to NonSecure
-for i := 1; i < csu.SA_MAX; i++ {
+for i := csu.SA_MIN; i < csu.SA_MAX; i++ {
 	csu.SetAccess(i, false, false)
 }
 ```
