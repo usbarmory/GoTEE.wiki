@@ -1,5 +1,5 @@
-Introduction
-============
+GoTEE
+=====
 
 The GoTEE framework implements concurrent instantiation of
 [TamaGo](https://github.com/f-secure-foundry/tamago) based unikernels in
