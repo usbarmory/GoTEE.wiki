@@ -24,7 +24,7 @@ Tutorial
 This tutorial introduces the API implemented by the [GoTEE](https://github.com/f-secure-foundry/GoTEE) project
 which allows multiple execution domains under a trusted [TamaGo](https://github.com/f-secure-foundry/tamago) unikernel.
 
-The tutorial reflects the [GoTEE examples](https://github.com/f-secure-foundry/GoTEE/tree/master/examples).
+The tutorial is implemented in the [GoTEE examples](https://github.com/f-secure-foundry/GoTEE/tree/master/examples).
 
 1. [Introduction](https://github.com/f-secure-foundry/GoTEE/wiki/Introduction)  
 2. [Trusted OS and Applet execution](https://github.com/f-secure-foundry/GoTEE/wiki/Trusted-OS-and-Applet-execution)
