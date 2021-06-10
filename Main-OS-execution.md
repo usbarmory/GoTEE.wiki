@@ -10,7 +10,7 @@ To do so we
 executable just like we did for the Trusted Applet.
 
 ```go
-os, err := monitor.Load(osELF, nonSecureStart, nonSecureSize, false)
+os, err := monitor.Load(osELF, NonSecureStart, NonSecureSize, false)
 ```
 
 > :warning: this step does not necessarily need to be performed by the Trusted OS, a first level bootloader could also load the Trusted OS
@@ -19,7 +19,7 @@ os, err := monitor.Load(osELF, nonSecureStart, nonSecureSize, false)
 > Also note that a bootloader executable could replace the main OS in the
 > example.
 
-The `nonSecureStart` and `nonSecureSize` variables must be set with the
+The `NonSecureStart` and `NonSecureSize` variables must be set with the
 physical memory start address and size that we want to assign to the main OS,
 the GoTEE example defines the memory layout
 [here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/const.go).
