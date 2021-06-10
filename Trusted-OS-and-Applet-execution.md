@@ -26,7 +26,7 @@ ta, err := monitor.Load(appletELF, appletStart, appletSize, true)
 The `appletStart` and `appletSize` variables must be set with the physical
 memory start address and size that we want to assign to the Trusted Applet, the
 GoTEE example implements a basic memory layout
-[here](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/mem.go).
+[here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/const.go).
 
 It is important to note that the `true` boolean argument requests a secure
 execution context (TrustZone Secure World) for the applet.
@@ -68,7 +68,7 @@ the applet context to schedule its execution:
 ta.Run()
 ```
 
-Here we can see the GoTEE [example ta](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/ta.go)
+Here we can see the GoTEE [example trusted applet](https://github.com/f-secure-foundry/GoTEE-example/blob/master/trusted_applet_go/main.go)
 running concurrently with the Trusted OS:
 
 ```
@@ -114,7 +114,7 @@ function.
 The combination of GoTEE and TamaGo APIs give flexibility in implementing a
 Trusted OS with arbitrary supervision for the trusted applet.
 
-The GoTEE [example ta](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/ta.go)
+The GoTEE [example trusted applet](https://github.com/f-secure-foundry/GoTEE-example/blob/master/trusted_applet_go/main.go)
 triggers an invalid memory access to demonstrate its handling, this is what
 happens:
 

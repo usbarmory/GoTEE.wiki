@@ -115,8 +115,8 @@ var res string
 syscall.Call("Receiver.Echo", "hello", &res)
 ```
 
-This sample run is taken from the GoTEE
-[examples](https://github.com/f-secure-foundry/GoTEE/tree/master/examples) with
+This sample run is taken from the
+[GoTEE example](https://github.com/f-secure-foundry/GoTEE-example) with
 some additional debugging to show the JSON-RPC payloads:
 
 ```

@@ -1,5 +1,5 @@
 * [Home](https://github.com/f-secure-foundry/GoTEE/wiki)
-* [Examples](https://github.com/f-secure-foundry/GoTEE/tree/master/examples)
+* [Example application](https://github.com/f-secure-foundry/GoTEE-example)
 * [README](https://github.com/f-secure-foundry/GoTEE/blob/master/README.md)
 * [Package API](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE)
 

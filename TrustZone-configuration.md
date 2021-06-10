@@ -198,15 +198,15 @@ re-configuring the OCRAM we can simply re-assign the DMA area to external
 memory already protected by the TZASC.
 
 The GoTEE example does so with this memory layout
-[here](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/mem.go):
+[here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/const.go).
 
 ```go
- dma.Init(dmaStart, dmaSize)
+ dma.Init(SecureDMAStart, SecureDMASize)
 ```
 
 # Examples
 
-The GoTEE [examples](https://github.com/f-secure-foundry/GoTEE/blob/master/examples),
+The [GoTEE example](https://github.com/f-secure-foundry/GoTEE-example),
 when launched on real hardware such as the [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki),
 implement the restrictions shown in this tutorial and demonstrates NonSecure
 operation before and after TrustZone restrictions are in effect.

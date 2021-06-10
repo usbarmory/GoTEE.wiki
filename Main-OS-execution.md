@@ -22,7 +22,7 @@ os, err := monitor.Load(osELF, nonSecureStart, nonSecureSize, false)
 The `nonSecureStart` and `nonSecureSize` variables must be set with the
 physical memory start address and size that we want to assign to the main OS,
 the GoTEE example defines the memory layout
-[here](https://github.com/f-secure-foundry/GoTEE/blob/master/examples/mem.go).
+[here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/const.go).
 
 The boolean argument requests NonSecure execution (TrustZone Normal World), it
 also automatically assigns system mode to the execution context processor
