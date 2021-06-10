@@ -20,10 +20,10 @@ memory, we can [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monit
 it in an execution context as follows:
 
 ```go
-ta, err := monitor.Load(appletELF, appletStart, appletSize, true)
+ta, err := monitor.Load(appletELF, AppletStart, AppletSize, true)
 ```
 
-The `appletStart` and `appletSize` variables must be set with the physical
+The `AppletStart` and `AppletSize` variables must be set with the physical
 memory start address and size that we want to assign to the Trusted Applet, the
 GoTEE example implements a basic memory layout
 [here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/const.go).
