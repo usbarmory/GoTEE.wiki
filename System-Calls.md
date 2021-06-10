@@ -94,9 +94,9 @@ methods for Trusted Applet use, as the conventional
 As an example a structure and its methods such as the following:
 
 ```go
-type Receiver struct{}
+type RPC struct{}
 
-func (rcv *Receiver) Echo(in string, out *string) error {
+func (r *RPC) Echo(in string, out *string) error {
 	*out = in
 	return nil
 }
@@ -105,14 +105,14 @@ func (rcv *Receiver) Echo(in string, out *string) error {
 Can be simply registered for Trusted Applet use:
 
 ```go
-ta.Server.Register(&Receiver{})
+ta.Server.Register(&RPC{})
 ```
 
 Which can then invoke it as follows:
 
 ```go
 var res string
-syscall.Call("Receiver.Echo", "hello", &res)
+syscall.Call("RPC.Echo", "hello", &res)
 ```
 
 This sample run is taken from the
@@ -121,7 +121,7 @@ some additional debugging to show the JSON-RPC payloads:
 
 ```
 PL0 requests echo via RPC: hello
-PL1 JSON-RPC req: {"method":"Receiver.Echo","params":["hello"],"id":0}
+PL1 JSON-RPC req: {"method":"RPC.Echo","params":["hello"],"id":0}
 PL1 JSON-RPC res: {"id":0,"result":"hello","error":null}
 PL0 received echo via RPC: hello
 ```
