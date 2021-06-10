@@ -42,7 +42,7 @@ To [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load)
 a NonSecure execution context the `false` boolean argument must be set:
 
 ```go
-os, err := monitor.Load(osELF, nonSecureStart, nonSecureSize, false)
+os, err := monitor.Load(osELF, NonSecureStart, NonSecureSize, false)
 ```
 
 When loading the execution context as NonSecure the processor state is
