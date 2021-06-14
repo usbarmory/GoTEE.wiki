@@ -73,13 +73,14 @@ components:
 
   * The Central Security Unit (CSU) allows to define restrictions to individual
     (or groups of) peripherals (e.g. can NonSecure access the USB controller?)
-    as well defining the bus masters privilege level when memory access is made
-    (e.g. is the USB controller seen as a Secure or NonSecure master?).
+    as well defining the bus privilege level when memory access is made
+    (e.g. is the USB controller seen as a Secure or NonSecure?).
 
 > :warning: an inconsistent CSU configuration would allow protections bypass,
-> for instance if the NonSecure World is allowed to access a bus master which
-> performs Secure access then it would be able to execute DMA to Secure World
-> memory. It is therefore vital to understand and configure the CSU correctly.
+> for instance if the NonSecure World is allowed to access a peripheral which
+> can originate Secure accesses then it would be able to execute DMA to Secure
+> World memory. It is therefore vital to understand and configure the CSU
+> correctly.
 
   * The [TrustZone Address Space Controller](http://www.droid-developers.org/images/7/78/Trustzone_pl380.pdf)
     (TZASC) monitors external memory accesses (e.g. DDR) and allows to protect
@@ -116,8 +117,8 @@ for i := csu.CSL_MIN; i <= csu.CSL_MAX; i++ {
 }
 ```
 
-The Security Access (SA) defines the master security policy (e.g.
-whether a peripheral makes bus accesses as Secure or NonSecure), it can be set with
+The Security Access (SA) defines the peripheral access policy (e.g.  whether a
+peripheral makes bus accesses as Secure or NonSecure), it can be set with
 [SetAccess](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#SetAccess)
 for a specific peripheral group.
 
@@ -125,7 +126,7 @@ Typically a NonSecure SA is granted to all available peripherals before further
 allowances are set:
 
 ```go
-// set all remaining masters to NonSecure
+// set all controllers to NonSecure
 for i := csu.SA_MIN; i < csu.SA_MAX; i++ {
 	csu.SetAccess(i, false, false)
 }
@@ -153,17 +154,17 @@ To prevent NonSecure access to these peripherals we re-configure them with
 security level 4 (exclusive Secure World R/W access):
 
 ```go
-// restrict ROMCP
+// restrict access to ROMCP
 csu.SetSecurityLevel(13, 0, csu.SEC_LEVEL_4, false)
 
-// restrict TZASC
+// restrict access to TZASC
 csu.SetSecurityLevel(16, 1, csu.SEC_LEVEL_4, false)
 
-// restrict LEDs (GPIO4, IOMUXC)
+// restrict access to LEDs (GPIO4, IOMUXC)
 csu.SetSecurityLevel(2, 1, csu.SEC_LEVEL_4, false)
 csu.SetSecurityLevel(6, 1, csu.SEC_LEVEL_4, false)
 
-// restrict DCP
+// restrict access to DCP
 csu.SetSecurityLevel(34, 0, csu.SEC_LEVEL_4, false)
 ```
 
@@ -171,6 +172,7 @@ Finally we must set the SA for the DCP, as we want it to perform DMA of
 input/output data buffers located in Secure World memory.
 
 ```go
+// set DCP as Secure
 csu.SetAccess(14, true, false)
 ```
 
