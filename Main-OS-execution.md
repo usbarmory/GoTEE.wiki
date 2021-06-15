@@ -13,8 +13,9 @@ executable just like we did for the Trusted Applet.
 os, err := monitor.Load(osELF, NonSecureStart, NonSecureSize, false)
 ```
 
-> :warning: this step does not necessarily need to be performed by the Trusted OS, a first level bootloader could also load the Trusted OS
-> and main OS while booting, without requiring the Trusted OS to do so.
+> :warning: this step does not necessarily need to be performed by the Trusted
+> OS, a first level bootloader could also load the Trusted OS and main OS while
+> booting, without requiring the Trusted OS to do so.
 >
 > Also note that a bootloader executable could replace the main OS in the
 > example.
@@ -90,6 +91,9 @@ TZASC must be reconfigured as follows:
 ```go
 tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
 ```
+
+This TZASC re-configuration is automatically done by
+[Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
 Once the NonSecure execution context is set, we can [Run](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Run) it:
 

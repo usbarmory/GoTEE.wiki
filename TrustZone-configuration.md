@@ -46,7 +46,9 @@ os, err := monitor.Load(osELF, NonSecureStart, NonSecureSize, false)
 ```
 
 When loading the execution context as NonSecure the processor state is
-automatically assigned to system mode.
+automatically assigned to system mode, additionally ARM debugging is disabled
+and the related register block is configured as Secure to prevent NonSecure
+World from re-enabling it.
 
 If ARM co-processor access is required in NonSecure World, it can be allowed through the
 [Non-Secure Access Control Register](https://developer.arm.com/documentation/ddi0438/d/System-Control/Register-descriptions/Non-Secure-Access-Control-Register?lang=en):
@@ -168,6 +170,11 @@ csu.SetSecurityLevel(6, 1, csu.SEC_LEVEL_4, false)
 csu.SetSecurityLevel(34, 0, csu.SEC_LEVEL_4, false)
 ```
 
+> :warning: note that, on the i.MX6, security level 4 is also required on the
+> `IOMUXC_GPR` block to prevent re-enabling of ARM debugging, however this is
+> automatically done by
+> [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load).
+
 Finally we must set the SA for the DCP, as we want it to perform DMA of
 input/output data buffers located in Secure World memory.
 
@@ -188,6 +195,9 @@ region:
 ```go
 tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
 ```
+
+This TZASC re-configuration is automatically done by
+[Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
 ## OCRAM
 
