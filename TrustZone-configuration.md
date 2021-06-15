@@ -170,7 +170,7 @@ csu.SetSecurityLevel(6, 1, csu.SEC_LEVEL_4, false)
 csu.SetSecurityLevel(34, 0, csu.SEC_LEVEL_4, false)
 ```
 
-> :warning: note that, on the i.MX6, security level 4 is also required on the
+> :warning: on the i.MX6 security level 4 is also required on the
 > `IOMUXC_GPR` block to prevent re-enabling of ARM debugging, however this is
 > automatically done by
 > [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load).
