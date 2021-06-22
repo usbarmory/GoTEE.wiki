@@ -11,6 +11,9 @@ based Trusted Execution Environments (TEE), bringing Go memory safety,
 convenience and capabilities to bare metal execution within TrustZone Secure
 World or equivalent isolation technology.
 
+GoTEE can supervise pure Go, Rust or C based freestanding Trusted Applets, implementing the GoTEE API,
+as well as any operating system capable of running in TrustZone Normal World such as Linux.
+
 A compatibility layer for
 [libutee](https://optee.readthedocs.io/en/latest/architecture/libraries.html#libutee)
 is planned, allowing execution of/as [OP-TEE](https://www.op-tee.org/)
@@ -61,12 +64,10 @@ Implementation status
 - [ ] PL0 virtual address space
 - [x] PL0/PL1 base syscall API
 - [x] PL0/PL1 user net/rpc API
-- [ ] PL0/PL1 GoTEE crypto API
 - [x] Secure World execution
 - [x] Normal World execution
 - [x] Normal World isolation
-- [ ] Secure/Normal World API
-- [ ] TEE Client API
+- [ ] Secure/Normal World TEE Client API
 
 Authors
 =======
