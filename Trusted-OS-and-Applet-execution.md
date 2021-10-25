@@ -39,10 +39,10 @@ We can invoke [Print](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monit
 to see the initial applet state:
 
 ```
- r0:00000000   r1:00000000   r2:00000000   r3:00000000
- r4:00000000   r5:00000000   r6:00000000   r7:00000000
- r8:00000000   r9:00000000  r10:00000000  r11:00000000
-r12:00000000   sp:00000000   lr:00000000   pc:8206dab8 spsr:000001d0
+ r0:00000000  r1:00000000  r2:00000000  r3:00000000
+ r4:00000000  r5:00000000  r6:00000000  r7:00000000
+ r8:00000000  r9:00000000 r10:00000000 r11:00000000 cpsr:00000000 (Unknown)
+r12:00000000  sp:00000000  lr:00000000  pc:8206dab8 spsr:000001d0 (USR)
 ```
 
 As expected all user registers are blank at the beginning, while the program
@@ -119,12 +119,12 @@ triggers an invalid memory access to demonstrate its handling, this is what
 happens:
 
 ```
-PL0 is about to read PL1 Secure World memory at 0x80010000
-        r0:80010000   r1:828220c0   r2:80010000   r3:00000000
-        r4:00000000   r5:00000000   r6:00000000   r7:00000000
-        r8:00000007   r9:00000037  r10:828000e0  r11:822a8ac8
-       r12:00000000   sp:8284df00   lr:821596c8   pc:82011374  spsr:600400d0
-PL1 stopped mode:USR ns:false sp:0x8284df00 lr:0x821596c8 pc:0x82011374 err:exception mode ABT
+PL0 is about to read PL1 Secure World memory at 0x90010000
+   r0:90010000  r1:948220c0  r2:90010000  r3:00000000
+   r4:00000000  r5:00000000  r6:00000000  r7:00000000
+   r8:00000007  r9:00000044 r10:948000f0 r11:942cba81 cpsr:600001d7 (ABT)
+  r12:00000000  sp:9484ff04  lr:94168868  pc:9401132c spsr:600000d0 (USR)
+PL1 stopped mode:USR ns:false sp:0x9484ff04 lr:0x94168868 pc:0x9401132c err:ABT
 ```
 
 It can be seen that the data abort exception is triggered by the trusted applet

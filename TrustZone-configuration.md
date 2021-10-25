@@ -243,45 +243,42 @@ The sequence of events is as follows:
 Example:
 
 ```
-00:00:00 PL1 tamago/arm (go1.16.4) • TEE system/monitor (Secure World)
-00:00:00 PL1 loaded applet addr:0x82000000 size:3897203 entry:0x8206dab8
-00:00:00 PL1 loaded kernel addr:0x84000000 size:3840614 entry:0x8406c6c4
+00:00:00 PL1 tamago/arm (go1.17.1) • TEE system/monitor (Secure World)
+00:00:00 PL1 loaded applet addr:0x94000000 size:4093296 entry:0x9406e3a4
+00:00:00 PL1 loaded kernel addr:0x80000000 size:3767953 entry:0x8006ce14
 00:00:00 PL1 waiting for applet and kernel
-00:00:00 PL1 starting mode:USR ns:false sp:0x00000000 pc:0x8206dab8
-00:00:00 PL1 starting mode:SYS ns:true sp:0x00000000 pc:0x8406c6c4
-00:00:00 PL1 tamago/arm (go1.16.4) • system/supervisor (Normal World)
+00:00:00 PL1 starting mode:SYS ns:true sp:0x00000000 pc:0x8006ce14
+00:00:00 PL1 starting mode:USR ns:false sp:0x96000000 pc:0x9406e3a4
+00:00:00 PL1 tamago/arm (go1.17.1) • system/supervisor (Normal World)
 00:00:00 PL1 in Normal World is about to perform DCP key derivation
 00:00:00 PL1 in Normal World successfully used DCP (e777b98dd28a4071a0c94821b7a1a4d1)
 00:00:00 PL1 in Normal World is about to yield back
-00:00:00 	r0:00000000   r1:848220c0   r2:00000001   r3:00000000
-00:00:00 	r1:848220c0   r2:00000001   r3:00000000   r4:00000000
-00:00:00 	r5:00000000   r6:00000000   r7:00000000   r8:00000007
-00:00:00 	r9:00000034  r10:848000e0  r11:802c2a48  r12:00000000
-00:00:00 	sp:8484ff50   lr:841503c0   pc:8414a86c spsr:600c00df
-00:00:00 PL1 stopped mode:SYS ns:true sp:0x8484ff50 lr:0x841503c0 pc:0x8414a86c err:exception mode MON
-00:00:00 PL0 tamago/arm (go1.16.4) • TEE user applet (Secure World)
-00:00:00 PL0 obtained 16 random bytes from PL1: 3bb44c128a13c33f3000ec65022bd8e5
+00:00:00    r0:00000000  r1:814223f0  r2:00000001  r3:00000000
+00:00:00    r4:00000000  r5:00000000  r6:00000000  r7:00000000
+00:00:00    r8:00000007  r9:00000034 r10:814000f0 r11:802915a9 cpsr:600c01d6 (MON)
+00:00:00   r12:00000000  sp:81441f54  lr:8014bad8  pc:80147ae8 spsr:600c00df (SYS)
+00:00:00 PL1 stopped mode:SYS ns:true sp:0x81441f54 lr:0x8014bad8 pc:0x80147ae8 err:exit
+00:00:00 PL0 tamago/arm (go1.17.1) • TEE user applet (Secure World)
+00:00:00 PL0 obtained 16 random bytes from PL1: 714f378a9733a1a99dcd7faab2fd6936
 00:00:00 PL0 requests echo via RPC: hello
 00:00:00 PL0 received echo via RPC: hello
 ...
-00:00:05 PL0 is about to read PL1 Secure World memory at 0x80010000
-00:00:05 	r0:80010000   r1:828220c0   r2:80010000   r3:00000000
-00:00:05 	r1:828220c0   r2:80010000   r3:00000000   r4:00000000
-00:00:05 	r5:00000000   r6:00000000   r7:00000000   r8:00000007
-00:00:05 	r9:00000037  r10:828000e0  r11:802c2a48  r12:00000000
-00:00:05 	sp:8284df1c   lr:8215965c   pc:82011374 spsr:600c00d0
-00:00:05 PL1 stopped mode:USR ns:false sp:0x8284df1c lr:0x8215965c pc:0x82011374 err:exception mode ABT
-00:00:05 PL1 loaded kernel addr:0x84000000 size:3840614 entry:0x8406c6c4
+00:00:05 PL0 is about to read PL1 Secure World memory at 0x90010000
+00:00:05    r0:90010000  r1:948220c0  r2:90010000  r3:00000000
+00:00:05    r4:00000000  r5:00000000  r6:00000000  r7:00000000
+00:00:05    r8:00000007  r9:00000044 r10:948000f0 r11:942cba81 cpsr:600c01d7 (ABT)
+00:00:05   r12:00000000  sp:9484ff04  lr:94168868  pc:9401132c spsr:600c00d0 (USR)
+00:00:05 PL1 stopped mode:USR ns:false sp:0x9484ff04 lr:0x94168868 pc:0x9401132c err:ABT
+00:00:05 PL1 loaded kernel addr:0x80000000 size:3767953 entry:0x8006ce14
 00:00:05 PL1 re-launching kernel with TrustZone restrictions
-00:00:05 PL1 starting mode:SYS ns:true sp:0x00000000 pc:0x8406c6c4
-00:00:05 PL1 tamago/arm (go1.16.4) • system/supervisor (Normal World)
+00:00:05 PL1 starting mode:SYS ns:true sp:0x00000000 pc:0x8006ce14
+00:00:05 PL1 tamago/arm (go1.17.1) • system/supervisor (Normal World)
 00:00:05 PL1 in Normal World is about to perform DCP key derivation
-00:00:05 	r0:02280000   r1:8484e3a0   r2:00000001   r3:00000000
-00:00:05 	r1:8484e3a0   r2:00000001   r3:00000000   r4:00000000
-00:00:05 	r5:00000000   r6:00000000   r7:00000000   r8:00000007
-00:00:05 	r9:00000044  r10:848000e0  r11:802c2a48  r12:00000000
-00:00:05 	sp:8484ff34   lr:8414a990   pc:84011374 spsr:200c00df
-00:00:05 PL1 stopped mode:SYS ns:true sp:0x8484ff34 lr:0x8414a990 pc:0x84011374 err:exception mode MON
+00:00:05    r0:02280000  r1:814403a0  r2:00000001  r3:00000000
+00:00:05    r4:00000000  r5:00000000  r6:00000000  r7:00000000
+00:00:05    r8:00000007  r9:00000044 r10:814000f0 r11:802915a9 cpsr:200c01d6 (MON)
+00:00:05   r12:00000000  sp:81441f38  lr:80147b14  pc:8001132c spsr:200c00df (SYS)
+00:00:05 PL1 stopped mode:SYS ns:true sp:0x81441f38 lr:0x80147b14 pc:0x8001132c err:DATA_ABORT
 00:00:05 PL1 in Secure World is about to perform DCP key derivation
 00:00:05 PL1 in Secure World World successfully used DCP (e777b98dd28a4071a0c94821b7a1a4d1)
 00:00:05 PL1 says goodbye

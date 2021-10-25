@@ -32,11 +32,11 @@ state.
 We can invoke [Print](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Print)
 to see the initial Main OS state:
 
-``` 
- r0:00000000   r1:00000000   r2:00000000   r3:00000000
- r4:00000000   r5:00000000   r6:00000000   r7:00000000
- r8:00000000   r9:00000000  r10:00000000  r11:00000000
-r12:00000000   sp:00000000   lr:00000000   pc:8406c6c4 spsr:000001df
+```
+ r0:00000000  r1:00000000  r2:00000000  r3:00000000
+ r4:00000000  r5:00000000  r6:00000000  r7:00000000
+ r8:00000000  r9:00000000 r10:00000000 r11:00000000 cpsr:00000000 (Unknown)
+r12:00000000  sp:00000000  lr:00000000  pc:8406c6c4 spsr:000001df (SYS)
 ```
 
 Before execution, we must grant, or deny, access to hardware peripherals
@@ -110,13 +110,13 @@ syscall.Monitor()
 Example:
 
 ```
-00:00:00 PL1 tamago/arm (go1.16.4) • system/supervisor (Normal World)
-00:00:00 PL1 in Normal World is about to yield back
-00:00:00         r0:00000000   r1:848220c0   r2:00000001   r3:00000000
-00:00:00         r4:00000000   r5:00000000   r6:00000000   r7:00000000
-00:00:00         r8:00000007   r9:00000034  r10:848000e0  r11:8429abc0
-00:00:00        r12:00000000   sp:8484ff50   lr:8414e638   pc:8414a7a4  spsr:600400df
-00:00:00 PL1 stopped mode:SYS ns:true sp:0x8484ff50 lr:0x8414e638 pc:0x8414a7a4 err:exception mode MON
+PL1 tamago/arm (go1.17.1) • system/supervisor (Normal World)
+PL1 in Normal World is about to yield back
+   r0:00000000  r1:814223f0  r2:00000001  r3:00000000
+   r4:00000000  r5:00000000  r6:00000000  r7:00000000
+   r8:00000007  r9:00000034 r10:814000f0 r11:802885a9 cpsr:600001d6 (MON)
+  r12:00000000  sp:81441f88  lr:80146ac8  pc:801444c0 spsr:600000df (SYS)
+PL1 stopped mode:SYS ns:true sp:0x81441f88 lr:0x80146ac8 pc:0x801444c0 err:exit
 ```
 
 # Next
