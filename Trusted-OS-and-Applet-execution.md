@@ -20,13 +20,14 @@ memory, we can [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monit
 it in an execution context as follows:
 
 ```go
-ta, err := monitor.Load(appletELF, AppletStart, AppletSize, true)
+ta, err := monitor.Load(taEntry, taMemory, true)
 ```
 
-The `AppletStart` and `AppletSize` variables must be set with the physical
-memory start address and size that we want to assign to the Trusted Applet, the
-GoTEE example implements a basic memory layout
-[here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/const.go).
+The first argument represents the applet entry point, the second argument is a
+[DMA region](https://pkg.go.dev/github.com/f-secure-foundry/tamago/dma#Region)
+set with `Start` and `Size` variables to the physical memory start address and
+size that we want to assign to the Trusted Applet, the GoTEE example implements
+a basic memory layout [here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/layout.go).
 
 It is important to note that the `true` boolean argument requests a secure
 execution context (TrustZone Secure World) for the applet.

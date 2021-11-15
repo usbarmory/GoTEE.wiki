@@ -42,7 +42,7 @@ To [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load)
 a NonSecure execution context the `false` boolean argument must be set:
 
 ```go
-os, err := monitor.Load(osELF, NonSecureStart, NonSecureSize, false)
+os, err := monitor.Load(osEntry, osMemory, false)
 ```
 
 When loading the execution context as NonSecure the processor state is
@@ -203,7 +203,7 @@ re-configuring the OCRAM we can simply re-assign the DMA area to external
 memory already protected by the TZASC.
 
 The GoTEE example does so with this memory layout
-[here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/const.go).
+[here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/layout.go).
 
 ```go
  dma.Init(SecureDMAStart, SecureDMASize)
