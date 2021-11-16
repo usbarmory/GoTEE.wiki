@@ -283,7 +283,3 @@ Example:
 00:00:05 PL1 in Secure World World successfully used DCP (e777b98dd28a4071a0c94821b7a1a4d1)
 00:00:05 PL1 says goodbye
 ```
-
-# Next
-
-➞ TODO: TEE Client API
