@@ -192,6 +192,10 @@ tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 
 This TZASC re-configuration is automatically done by
 [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
+When a Secure World default for region 0 is not desirable, due to TZASC region size and offset limitations), the
+configuration can be inverted. The GoTEE example [does so](https://github.com/f-secure-foundry/GoTEE-example/blob/master/trusted_os/tz.go) to grant more than 256MB to NonSecure World memory (assigned to region 0) and
+consequently explicitly setting Secure World and Trusted Applets memory (region 1 and 2).
+
 ## OCRAM
 
 The internal RAM controller (OCRAM) on the i.MX6 is TrustZone aware, by default
