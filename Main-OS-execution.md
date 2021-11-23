@@ -105,12 +105,6 @@ os.Run()
 
 The main OS can now yield control back to the Trusted OS with a secure monitor call exception (SMC):
 
-```go
-syscall.Monitor()
-```
-
-Example:
-
 ```
 PL1 tamago/arm (go1.17.1) • system/supervisor (Normal World)
 PL1 in Normal World is about to yield back
