@@ -93,12 +93,14 @@ Example (Debian image on external microSD card):
 
 ```
 > linux uSD
+armory-boot: loading configuration at /boot/armory-boot-nonsecure.conf
 ```
 
 Example (Debian image on internal eMMC flash):
 
 ```
 > linux eMMC
+armory-boot: loading configuration at /boot/armory-boot-nonsecure.conf
 ```
 
 This spawns Linux in NonSecure World, yielding USB access back to it. For this reason the GoTEE output
