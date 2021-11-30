@@ -63,8 +63,8 @@ secure code under the TEE framework.
 
 Some of the reasons behind the need for applets are:
 
-  1. the desire to isolate multiple different applets and ensure that compromise of one would not leak the memory of the
-     other (or the trusted OS);
+  1. the desire to isolate multiple different applets and ensure that compromise
+     of one would not leak the memory of the other (or the Trusted OS);
 
   2. allowing an Open Source TEE framework to run closed applets deployed as binary blobs;
 
