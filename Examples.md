@@ -2,8 +2,8 @@
 
 ## TamaGo unikernel as Main OS
 
-The [GoTEE example](https://github.com/f-secure-foundry/GoTEE-example),
-when launched on real hardware such as the [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki),
+The [GoTEE example](https://github.com/usbarmory/GoTEE-example),
+when launched on real hardware such as the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki),
 allows to test the restrictions shown in this tutorial and demonstrates NonSecure
 operation, also using a TamaGo unikernel as Main OS, before and after TrustZone
 restrictions are in effect.
@@ -81,9 +81,9 @@ Example:
 
 ## Linux as Main OS
 
-The [GoTEE example](https://github.com/f-secure-foundry/GoTEE-example) also allows execution of
-the [USB armory Debian base image](https://github.com/f-secure-foundry/usbarmory-debian-base_image)
-Linux kernel as Main OS in NonSecure World, also only when launched on the [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki)
+The [GoTEE example](https://github.com/usbarmory/GoTEE-example) also allows execution of
+the [USB armory Debian base image](https://github.com/usbarmory/usbarmory-debian-base_image)
+Linux kernel as Main OS in NonSecure World, also only when launched on the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki)
 and through the `linux` command.
 
 > :warning: only USB armory Debian base image releases >= 20211129 are
@@ -105,7 +105,7 @@ armory-boot: loading configuration at /boot/armory-boot-nonsecure.conf
 
 This spawns Linux in NonSecure World, yielding USB access back to it. For this reason the GoTEE output
 remains visible only on the USB armory serial console, accessible through the
-[debug accessory](https://github.com/f-secure-foundry/usbarmory/tree/master/hardware/mark-two-debug-accessory),
+[debug accessory](https://github.com/usbarmory/usbarmory/tree/master/hardware/mark-two-debug-accessory),
 which remains shared with Linux.
 
 It is possible to yield back to the GoTEE monitor, which keeps running in Secure World, by re-loading the `optee` kernel

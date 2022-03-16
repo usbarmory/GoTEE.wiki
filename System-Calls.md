@@ -10,10 +10,10 @@ pass requests, responses and related data using shared memory and/or registers.
 On ARM, system calls are issued through a [supervisor call](https://developer.arm.com/documentation/dui0471/m/handling-processor-exceptions/supervisor-calls),
 a dedicated exception to request privileged operations.
 
-The GoTEE API implements system calls in the [syscall](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/syscall)
+The GoTEE API implements system calls in the [syscall](https://pkg.go.dev/github.com/usbarmory/GoTEE/syscall)
 package with two types of operations:
 
-  * basic Go runtime functions needed for bare metal execution (see [TamaGo internals](https://github.com/f-secure-foundry/tamago/wiki/Internals#go-runtime-changes))
+  * basic Go runtime functions needed for bare metal execution (see [TamaGo internals](https://github.com/usbarmory/tamago/wiki/Internals#go-runtime-changes))
   * a generic JSON-RPC interface for arbitrary Trusted OS <> Trusted Applet communication
 
 It is important to emphasize that any freestanding user mode executable can
@@ -21,14 +21,14 @@ implement this system call API, as it is *not* exclusive to TamaGo unikernels.
 
 # Example: Print()
 
-The [Print](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/syscall#Print)
+The [Print](https://pkg.go.dev/github.com/usbarmory/GoTEE/syscall#Print)
 syscall allows user mode to print a string to standard output.
 
 This is necessary as user mode does not typically have direct access to mapped
 peripherals such as the serial console, therefore this is a privileged
 operation.
 
-The function is [implemented](https://github.com/f-secure-foundry/GoTEE/blob/master/syscall/syscall.s)
+The function is [implemented](https://github.com/usbarmory/GoTEE/blob/master/syscall/syscall.s)
 as follows:
 
 ```go
@@ -46,7 +46,7 @@ The system call constant is placed in register r0 while the single byte
 character to be printed is placed in r1, after this is done the supervisor call
 (`SWI`) is issued.
 
-The Trusted OS can then inspect the registers and take action as done [here](https://github.com/f-secure-foundry/GoTEE/blob/master/monitor/handler.go):
+The Trusted OS can then inspect the registers and take action as done [here](https://github.com/usbarmory/GoTEE/blob/master/monitor/handler.go):
 
 ```go
 	switch num := ctx.R0; num {
@@ -57,12 +57,12 @@ The Trusted OS can then inspect the registers and take action as done [here](htt
 
 In TamaGo unikernels the `printk` function must be defined to allow any write
 to standard output, therefore a user mode TamaGo unikernel simply needs to map
-the [Print](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/syscall#Print)
+the [Print](https://pkg.go.dev/github.com/usbarmory/GoTEE/syscall#Print)
 syscall to the `printk` function to have all Go `fmt.Print`,
 `log.Print` and similar functions working as expected.
 
-The [applet](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/applet)
-package does this automatically [here](https://github.com/f-secure-foundry/GoTEE/blob/master/applet/applet.go):
+The [applet](https://pkg.go.dev/github.com/usbarmory/GoTEE/applet)
+package does this automatically [here](https://github.com/usbarmory/GoTEE/blob/master/applet/applet.go):
 
 ```go
 //go:linkname printk runtime.printk
@@ -79,8 +79,8 @@ all of this is automatically taken care of when importing the applet package.
 To allow easy creation of arbitrary Trusted OS <> Trusted Applet interfaces
 GoTEE simply uses the standard Go
 [jsonrpc](https://golang.org/pkg/net/rpc/jsonrpc/) package, used over a
-connection object that relays requests/responses over the [Write](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/syscall#Write)
-and [Read](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/syscall#Read)
+connection object that relays requests/responses over the [Write](https://pkg.go.dev/github.com/usbarmory/GoTEE/syscall#Write)
+and [Read](https://pkg.go.dev/github.com/usbarmory/GoTEE/syscall#Read)
 system calls rather than conventional TCP/IP networking.
 
 The use of [jsonrpc](https://golang.org/pkg/net/rpc/jsonrpc), opposed to plain
@@ -116,7 +116,7 @@ syscall.Call("RPC.Echo", "hello", &res)
 ```
 
 This sample run is taken from the
-[GoTEE example](https://github.com/f-secure-foundry/GoTEE-example) with
+[GoTEE example](https://github.com/usbarmory/GoTEE-example) with
 some additional debugging to show the JSON-RPC payloads:
 
 ```
@@ -128,4 +128,4 @@ PL0 received echo via RPC: hello
 
 # Next
 
-➞ [Main OS execution](https://github.com/f-secure-foundry/GoTEE/wiki/Main-OS-execution)
+➞ [Main OS execution](https://github.com/usbarmory/GoTEE/wiki/Main-OS-execution)

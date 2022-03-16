@@ -5,10 +5,10 @@ different privilege level.
 > it can be any application capable of running in user mode and implementing
 > GoTEE API, such as freestanding C or Rust programs.
 
-The [monitor](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor)
+The [monitor](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor)
 package provides privileged support for instantiating bare metal Go in user
 mode, while the
-[applet](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/applet) package
+[applet](https://pkg.go.dev/github.com/usbarmory/GoTEE/applet) package
 provides Trusted Applet support.
 
 We call the privileged unikernel the "Trusted OS", running in privileged modes
@@ -16,7 +16,7 @@ We call the privileged unikernel the "Trusted OS", running in privileged modes
 both are meant to run in TrustZone Secure World.
 
 Let us assume that our Trusted OS already has the Trusted Applet ELF binary in
-memory, we can [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load).
+memory, we can [Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load).
 it in an execution context as follows:
 
 ```go
@@ -24,19 +24,19 @@ ta, err := monitor.Load(taEntry, taMemory, true)
 ```
 
 The first argument represents the applet entry point, the second argument is a
-[DMA region](https://pkg.go.dev/github.com/f-secure-foundry/tamago/dma#Region)
+[DMA region](https://pkg.go.dev/github.com/usbarmory/tamago/dma#Region)
 set with `Start` and `Size` variables to the physical memory start address and
 size that we want to assign to the Trusted Applet, the GoTEE example implements
-a basic memory layout [here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/layout.go).
+a basic memory layout [here](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout.go).
 
 It is important to note that the `true` boolean argument requests a secure
 execution context (TrustZone Secure World) for the applet.
  
 The returned `ta` is a
-[monitor.ExecCtx](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx)
+[monitor.ExecCtx](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx)
 structure which holds the entire execution context state.
 
-We can invoke [Print](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Print)
+We can invoke [Print](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Print)
 to see the initial applet state:
 
 ```
@@ -48,28 +48,28 @@ r12:00000000  sp:00000000  lr:00000000  pc:8206dab8 spsr:000001d0 (USR)
 
 As expected all user registers are blank at the beginning, while the program
 counter matches the entry point information found within the ELF binary by
-[Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load).
+[Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load).
 
 The [Saved Program Status Register](https://developer.arm.com/documentation/ddi0406/b/System-Level-Architecture/The-System-Level-Programmers--Model/ARM-processor-modes-and-core-registers/Program-Status-Registers--PSRs-?lang=en)
 is initialized automatically with user mode when requesting a secure context.
 
-Using TamaGo [dma](https://pkg.go.dev/github.com/f-secure-foundry/tamago/dma)
+Using TamaGo [dma](https://pkg.go.dev/github.com/usbarmory/tamago/dma)
 package the ELF is placed in physical memory between `appletStart` and
 `appletStart+appletSize` which is now reserved exclusively for this context and
 not directly mapped by the Trusted OS Go runtime.
 
-Using TamaGo arm package [ConfigureMMU](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm#CPU.ConfigureMMU),
+Using TamaGo arm package [ConfigureMMU](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.ConfigureMMU),
 the memory has already been flagged with PL0+PL1 privilege levels, while the Trusted
 OS Go runtime remains PL1 only by default.
 
-We can now [Run](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Run)
+We can now [Run](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Run)
 the applet context to schedule its execution:
 
 ```go
 ta.Run()
 ```
 
-Here we can see the GoTEE [example trusted applet](https://github.com/f-secure-foundry/GoTEE-example/blob/master/trusted_applet_go/main.go)
+Here we can see the GoTEE [example trusted applet](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_applet_go/main.go)
 running concurrently with the Trusted OS:
 
 ```
@@ -95,27 +95,27 @@ back to the Trusted OS in PL1 until one of the following conditions arises:
 When either of these conditions apply the Trusted OS Go runtime will get the chance to:
 
   1. schedule goroutines using [runtime.Gosched()](https://golang.org/pkg/runtime/#Gosched)
-  2. serve GoTEE system calls using package [syscall](https://github.com/f-secure-foundry/GoTEE/tree/master/syscall)
-  3. handle exceptions using TamaGo [arm](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm) package handlers
+  2. serve GoTEE system calls using package [syscall](https://github.com/usbarmory/GoTEE/tree/master/syscall)
+  3. handle exceptions using TamaGo [arm](https://pkg.go.dev/github.com/usbarmory/tamago/arm) package handlers
 
-The [Run](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Run)
+The [Run](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Run)
 function takes care of all of this automatically, the applet will terminate if
-the [Exit](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/applet#Exit)
+the [Exit](https://pkg.go.dev/github.com/usbarmory/GoTEE/applet#Exit)
 GoTEE system call is invoked.
 
 The GoTEE default system call handler can be overridden by setting the
 overriding the execution context
-[handler](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx)
+[handler](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx)
 with a custom function.
 
 Additionally the TamaGo default exception handler can be overridden
-using the [arm.SetVectorTable](https://pkg.go.dev/github.com/f-secure-foundry/tamago/arm#SetVectorTable)
+using the [arm.SetVectorTable](https://pkg.go.dev/github.com/usbarmory/tamago/arm#SetVectorTable)
 function.
 
 The combination of GoTEE and TamaGo APIs give flexibility in implementing a
 Trusted OS with arbitrary supervision for the trusted applet.
 
-The GoTEE [example trusted applet](https://github.com/f-secure-foundry/GoTEE-example/blob/master/trusted_applet_go/main.go)
+The GoTEE [example trusted applet](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_applet_go/main.go)
 triggers an invalid memory access to demonstrate its handling, this is what
 happens:
 
@@ -134,4 +134,4 @@ state and take the desired action.
 
 # Next
 
-➞ [System Calls](https://github.com/f-secure-foundry/GoTEE/wiki/System-Calls)
+➞ [System Calls](https://github.com/usbarmory/GoTEE/wiki/System-Calls)

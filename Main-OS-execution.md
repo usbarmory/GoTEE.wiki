@@ -6,7 +6,7 @@ In ARM TrustZone the regular OS (or its bootloader) is launched in NonSecure
 World, also known as Normal World.
 
 To do so we
-[Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load) the
+[Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load) the
 executable just like we did for the Trusted Applet.
 
 ```go
@@ -21,17 +21,17 @@ os, err := monitor.Load(osEntry, osMemory, false)
 > example.
 
 The first argument represents the Trusted OS entry point, the second argument is a
-[DMA region](https://pkg.go.dev/github.com/f-secure-foundry/tamago/dma#Region)
+[DMA region](https://pkg.go.dev/github.com/usbarmory/tamago/dma#Region)
 set with `Start` and `Size` variables to the physical memory start address and
 size that we want to assign to the main OSt, the GoTEE example implements a
 basic memory layout
-[here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/layout.go).
+[here](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout.go).
 
 The boolean argument requests NonSecure execution (TrustZone Normal World), it
 also automatically assigns system mode to the execution context processor
 state.
 
-We can invoke [Print](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Print)
+We can invoke [Print](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Print)
 to see the initial Main OS state:
 
 ```
@@ -45,7 +45,7 @@ Before execution, we must grant, or deny, access to hardware peripherals
 according to our security goals.
 
 Let us start with a default "open" configuration, peripheral lockdown is covered in
-the [next tutorial](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration).
+the [next tutorial](https://github.com/usbarmory/GoTEE/wiki/TrustZone-configuration).
 
 First we grant access to ARM CPU co-processors CP10 and CP11, as they are typically
 required for FPU operation, through the [Non-Secure Access Control Register](https://developer.arm.com/documentation/ddi0438/d/System-Control/Register-descriptions/Non-Secure-Access-Control-Register?lang=en):
@@ -60,7 +60,7 @@ peripheral access control is SoC specific and therefore will change depending
 on the specific SoC IPs involved.
 
 On the NXP i.MX6 series peripheral access is mediated by the Central Security
-Unity (CSU), the TamaGo [csu](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu)
+Unity (CSU), the TamaGo [csu](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu)
 package provides an API for its re-configuration.
 
 By default the CSU sets Secure World exclusive access to all peripherals, we
@@ -75,7 +75,7 @@ for i := csu.CSL_MIN; i < csu.CSL_MAX; i++ {
 ```
 
 > :warning: valid TrustZone uses almost certainly require locking down some
-> peripherals, see the [next tutorial](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
+> peripherals, see the [next tutorial](https://github.com/usbarmory/GoTEE/wiki/TrustZone-configuration)
 > for a detailed example.
 
 Finally we need to protect Secure World exclusive memory from any access from
@@ -83,7 +83,7 @@ Normal World, the NXP i.MX6 features the ARM
 [TrustZone Address Space Controller](http://www.droid-developers.org/images/7/78/Trustzone_pl380.pdf)
 to monitor transactions to external memory.
 
-The TamaGo [tzasc](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/tzasc)
+The TamaGo [tzasc](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/tzasc)
 package provides an API for TZASC re-configuration.
 
 By default the TZASC sets Secure World exclusive access to the entire memory
@@ -95,9 +95,9 @@ tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 
 ```
 
 This TZASC re-configuration is automatically done by
-[Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load) on all NonSecure execution contexts.
+[Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
-Once the NonSecure execution context is set, we can [Run](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Run) it:
+Once the NonSecure execution context is set, we can [Run](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Run) it:
 
 ```go
 os.Run()
@@ -117,4 +117,4 @@ PL1 stopped mode:SYS ns:true sp:0x81441f88 lr:0x80146ac8 pc:0x801444c0 err:exit
 
 # Next
 
-➞ [TrustZone configuration](https://github.com/f-secure-foundry/GoTEE/wiki/TrustZone-configuration)
+➞ [TrustZone configuration](https://github.com/usbarmory/GoTEE/wiki/TrustZone-configuration)

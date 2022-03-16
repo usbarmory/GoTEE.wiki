@@ -1,11 +1,11 @@
 # Introduction
 
 This tutorial demonstrates concurrent instantiation of
-[TamaGo](https://github.com/f-secure-foundry/tamago) based unikernels in
+[TamaGo](https://github.com/usbarmory/tamago) based unikernels in
 privileged and unprivileged modes, interacting with each other through monitor
 mode and custom system calls.
 
-The shown API is exposed by [GoTEE](https://github.com/f-secure-foundry/GoTEE) to
+The shown API is exposed by [GoTEE](https://github.com/usbarmory/GoTEE) to
 allow implementation of pure Go Trusted Execution Environments (TEE), bringing
 Go memory safety, convenience and capabilities to bare metal execution within
 TrustZone Secure World or equivalent isolation technology.
@@ -45,7 +45,7 @@ configuration.
 
 # TamaGo
 
-The [TamaGo framework](https://github.com/f-secure-foundry/tamago) enables Go
+The [TamaGo framework](https://github.com/usbarmory/tamago) enables Go
 compiled programs to run under bare metal, without the need for Operating
 System support, with pure Go drivers and boot up procedure.
 
@@ -79,4 +79,4 @@ desired scenarios.
 
 # Next
 
-➞ [Trusted OS and Applet execution](https://github.com/f-secure-foundry/GoTEE/wiki/Trusted-OS-and-Applet-execution)
+➞ [Trusted OS and Applet execution](https://github.com/usbarmory/GoTEE/wiki/Trusted-OS-and-Applet-execution)

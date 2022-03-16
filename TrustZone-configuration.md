@@ -1,4 +1,4 @@
-The [previous tutorial](https://github.com/f-secure-foundry/GoTEE/wiki/Main-OS-execution)
+The [previous tutorial](https://github.com/usbarmory/GoTEE/wiki/Main-OS-execution)
 covers load and execution of code in TrustZone NonSecure World without any
 specific restrictions, accomplishing the bare minimum required for working (but
 unsafe) NonSecure execution.
@@ -35,10 +35,10 @@ The enforcement of TrustZone security happens fundamentally at two levels:
 # ARM core support
 
 The GoTEE execution context, implemented by the
-[monitor](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor)
+[monitor](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor)
 package, provides TrustZone configuration support for the CPU.
 
-To [Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load)
+To [Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load)
 a NonSecure execution context the `false` boolean argument must be set:
 
 ```go
@@ -57,7 +57,7 @@ imx6.CPU.NonSecureAccessControl(1<<11 | 1<<10)
 ```
 
 This execution context, when executed with
-[Run](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#ExecCtx.Run)
+[Run](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Run)
 will start in NonSecure World.
 
 The context will yield back to the Trusted OS in Secure World if one of the
@@ -94,16 +94,16 @@ components:
 
 ## Central Security Unit (CSU)
 
-The TamaGo [csu](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu)
+The TamaGo [csu](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu)
 package provides support for CSU re-configuration.
 
 A list of available peripherals is available in csu package
-[constants](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#pkg-constants).
+[constants](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu#pkg-constants).
 
 The Config Security Level (CSL) defines restrictions for accessing individual
 (or groups of) peripherals (e.g. whether a peripheral can be accessed from
 NonSecure World), it can be set with
-[SetSecurityLevel](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#SetSecurityLevel)
+[SetSecurityLevel](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu#SetSecurityLevel)
 for a specific peripheral identifier and slave index.
 
 Typically a NonSecure CSL is granted to all available peripherals before
@@ -119,7 +119,7 @@ for i := csu.CSL_MIN; i <= csu.CSL_MAX; i++ {
 
 The Security Access (SA) defines the peripheral access policy (e.g.  whether a
 peripheral makes bus accesses as Secure or NonSecure), it can be set with
-[SetAccess](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/csu#SetAccess)
+[SetAccess](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu#SetAccess)
 for a specific peripheral group.
 
 Typically a NonSecure SA is granted to all available peripherals before further
@@ -142,7 +142,7 @@ NXP i.MX6 at minimum the following peripherals must be protected:
     might be re-configured if it has not been locked down at first configuration.
 
 As an additional example for the i.MX6ULZ we restrict GPIO4 as well as
-[DCP](https://github.com/f-secure-foundry/mxs-dcp) access, to restrict LED use and
+[DCP](https://github.com/usbarmory/mxs-dcp) access, to restrict LED use and
 device-unique key derivation only within Secure World.
 
 > :warning: restricting visual feedback, such as LEDs, to Secure World is a convenient way
@@ -178,7 +178,7 @@ csu.SetAccess(14, true, false)
 
 ## TZASC
 
-The TamaGo [tzasc](https://pkg.go.dev/github.com/f-secure-foundry/tamago/soc/imx6/tzasc)
+The TamaGo [tzasc](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/tzasc)
 package provides support for TZASC re-configuration.
 
 By default the TZASC sets Secure World exclusive access to the entire memory
@@ -190,10 +190,10 @@ tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 
 ```
 
 This TZASC re-configuration is automatically done by
-[Load](https://pkg.go.dev/github.com/f-secure-foundry/GoTEE/monitor#Load) on all NonSecure execution contexts.
+[Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
 When a Secure World default for region 0 is not desirable, due to TZASC region size and offset limitations), the
-configuration can be inverted. The GoTEE example [does so](https://github.com/f-secure-foundry/GoTEE-example/blob/master/trusted_os/tz.go) to grant more than 256MB to NonSecure World memory (assigned to region 0) and
+configuration can be inverted. The GoTEE example [does so](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os/tz.go) to grant more than 256MB to NonSecure World memory (assigned to region 0) and
 consequently explicitly setting Secure World and Trusted Applets memory (region 1 and 2).
 
 ## OCRAM
@@ -207,7 +207,7 @@ re-configuring the OCRAM we can simply re-assign the DMA area to external
 memory already protected by the TZASC.
 
 The GoTEE example does so with this memory layout
-[here](https://github.com/f-secure-foundry/GoTEE-example/blob/master/mem/layout.go).
+[here](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout.go).
 
 ```go
  dma.Init(SecureDMAStart, SecureDMASize)
@@ -215,4 +215,4 @@ The GoTEE example does so with this memory layout
 
 # Next
 
-➞ [Examples](https://github.com/f-secure-foundry/GoTEE/wiki/Examples)
+➞ [Examples](https://github.com/usbarmory/GoTEE/wiki/Examples)
