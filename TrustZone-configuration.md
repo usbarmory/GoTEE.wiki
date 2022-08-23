@@ -94,16 +94,16 @@ components:
 
 ## Central Security Unit (CSU)
 
-The TamaGo [csu](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu)
+The TamaGo [csu](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/csu)
 package provides support for CSU re-configuration.
 
 A list of available peripherals is available in csu package
-[constants](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu#pkg-constants).
+[constants](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/csu#pkg-constants).
 
 The Config Security Level (CSL) defines restrictions for accessing individual
 (or groups of) peripherals (e.g. whether a peripheral can be accessed from
 NonSecure World), it can be set with
-[SetSecurityLevel](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu#SetSecurityLevel)
+[SetSecurityLevel](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/csu#SetSecurityLevel)
 for a specific peripheral identifier and slave index.
 
 Typically a NonSecure CSL is granted to all available peripherals before
@@ -119,7 +119,7 @@ for i := csu.CSL_MIN; i <= csu.CSL_MAX; i++ {
 
 The Security Access (SA) defines the peripheral access policy (e.g.  whether a
 peripheral makes bus accesses as Secure or NonSecure), it can be set with
-[SetAccess](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu#SetAccess)
+[SetAccess](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/csu#SetAccess)
 for a specific peripheral group.
 
 Typically a NonSecure SA is granted to all available peripherals before further
@@ -178,7 +178,7 @@ csu.SetAccess(14, true, false)
 
 ## TZASC
 
-The TamaGo [tzasc](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/tzasc)
+The TamaGo [tzc380](https://pkg.go.dev/github.com/usbarmory/tamago/arm/tzc380)
 package provides support for TZASC re-configuration.
 
 By default the TZASC sets Secure World exclusive access to the entire memory

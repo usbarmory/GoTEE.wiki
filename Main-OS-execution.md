@@ -52,7 +52,7 @@ required for FPU operation, through the [Non-Secure Access Control Register](htt
 
 ```go
 // grant access to CP10 and CP11
-imx6.CPU.NonSecureAccessControl(1<<11 | 1<<10)
+imx6ul.ARM.NonSecureAccessControl(1<<11 | 1<<10)
 ```
 
 While co-processor access can be changed through ARM standard registers, the
@@ -60,7 +60,7 @@ peripheral access control is SoC specific and therefore will change depending
 on the specific SoC IPs involved.
 
 On the NXP i.MX6 series peripheral access is mediated by the Central Security
-Unity (CSU), the TamaGo [csu](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/csu)
+Unity (CSU), the TamaGo [csu](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/csu)
 package provides an API for its re-configuration.
 
 By default the CSU sets Secure World exclusive access to all peripherals, we
@@ -83,7 +83,7 @@ Normal World, the NXP i.MX6 features the ARM
 [TrustZone Address Space Controller](http://www.droid-developers.org/images/7/78/Trustzone_pl380.pdf)
 to monitor transactions to external memory.
 
-The TamaGo [tzasc](https://pkg.go.dev/github.com/usbarmory/tamago/soc/imx6/tzasc)
+The TamaGo [tzc380](https://pkg.go.dev/github.com/usbarmory/tamago/arm/tzc380)
 package provides an API for TZASC re-configuration.
 
 By default the TZASC sets Secure World exclusive access to the entire memory
