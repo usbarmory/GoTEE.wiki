@@ -28,7 +28,7 @@ This is necessary as user mode does not typically have direct access to mapped
 peripherals such as the serial console, therefore this is a privileged
 operation.
 
-The function is [implemented](https://github.com/usbarmory/GoTEE/blob/master/syscall/syscall.s)
+The function is [implemented](https://github.com/usbarmory/GoTEE/blob/master/syscall/syscall_arm.s)
 as follows:
 
 ```go
@@ -49,7 +49,7 @@ character to be printed is placed in r1, after this is done the supervisor call
 The Trusted OS can then inspect the registers and take action as done [here](https://github.com/usbarmory/GoTEE/blob/master/monitor/handler.go):
 
 ```go
-	switch num := ctx.R0; num {
+	switch num := ctx.A0; num {
 ...
 	case syscall.SYS_WRITE:
 		imx6.UART2.Tx(byte(ctx.R1))
