@@ -193,7 +193,7 @@ This TZASC re-configuration is automatically done by
 [Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
 When a Secure World default for region 0 is not desirable, due to TZASC region size and offset limitations), the
-configuration can be inverted. The GoTEE example [does so](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os/tz.go) to grant more than 256MB to NonSecure World memory (assigned to region 0) and
+configuration can be inverted. The GoTEE example [does so](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/tz.go) to grant more than 256MB to NonSecure World memory (assigned to region 0) and
 consequently explicitly setting Secure World and Trusted Applets memory (region 1 and 2).
 
 ## OCRAM
