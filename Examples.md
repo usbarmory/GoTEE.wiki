@@ -121,7 +121,7 @@ optee: probe of firmware:optee failed with error -22
 ```
 
 To probe the OP-TEE API version the module issues an SMC call, the GoTEE monitor
-activity can be seen in its [log](https://github.com/usbarmory/GoTEE/blob/master/monitor/handler.go#L71)
+activity can be seen in its [log](https://github.com/usbarmory/GoTEE/blob/master/monitor/handler.go#L57)
 issued from Secure World.
 
 Using [devmem2](https://raw.githubusercontent.com/hackndev/tools/master/devmem2.c)
