@@ -47,10 +47,6 @@ Example:
 00:00:00 supervisor is about to perform DCP key derivation
 00:00:00 supervisor successfully used DCP (aaf81241bc59b59a2652cc1f7a55a181)
 00:00:00 supervisor is about to yield back
-00:00:00    r0:00000000  r1:814263f0  r2:00000001  r3:00000000
-00:00:00    r4:00000000  r5:00000000  r6:00000000  r7:8146bf14
-00:00:00    r8:00000007  r9:0000002b r10:814060f0 r11:80309d89 cpsr:600001d6 (MON)
-00:00:00   r12:00000073  sp:8146bf54  lr:801959c8  pc:80195aa8 spsr:600001df (SYS)
 00:00:00 SM stopped mode:SYS sp:0x8146bf54 lr:0x801959c8 pc:0x80195aa8 ns:true err:exit
 00:00:00 tamago/arm (go1.19.4) • TEE user applet
 00:00:00 applet obtained 16 random bytes from monitor: cbf4d3c519492024336e85dda0e96bd5
@@ -71,10 +67,6 @@ Example:
 00:00:06 SM trapped Non-secure data abort pc:0x80011328
 00:00:06 supervisor failed to use DCP (co-processor is not initialized)
 00:00:06 supervisor is about to yield back
-00:00:06    r0:00000000  r1:814263f0  r2:00000001  r3:00000000
-00:00:06    r4:00000000  r5:00000000  r6:00000000  r7:8146bf14
-00:00:06    r8:00000007  r9:0000002b r10:814060f0 r11:80309d89 cpsr:600001d6 (MON)
-00:00:06   r12:00000073  sp:8146bf54  lr:801959c8  pc:80195aa8 spsr:600001df (SYS)
 00:00:06 SM stopped mode:SYS sp:0x8146bf54 lr:0x801959c8 pc:0x80195aa8 ns:true err:exit
 00:00:06 SM in Secure World is about to perform DCP key derivation
 00:00:06 SM in Secure World successfully used DCP (aaf81241bc59b59a2652cc1f7a55a181)

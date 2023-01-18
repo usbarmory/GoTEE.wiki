@@ -108,10 +108,6 @@ The main OS can now yield control back to the Trusted OS with a secure monitor c
 ```
 PL1 tamago/arm (go1.17.1) • system/supervisor (Normal World)
 PL1 in Normal World is about to yield back
-   r0:00000000  r1:814223f0  r2:00000001  r3:00000000
-   r4:00000000  r5:00000000  r6:00000000  r7:00000000
-   r8:00000007  r9:00000034 r10:814000f0 r11:802885a9 cpsr:600001d6 (MON)
-  r12:00000000  sp:81441f88  lr:80146ac8  pc:801444c0 spsr:600000df (SYS)
 PL1 stopped mode:SYS ns:true sp:0x81441f88 lr:0x80146ac8 pc:0x801444c0 err:exit
 ```
 
