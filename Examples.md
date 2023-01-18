@@ -38,45 +38,46 @@ Example:
 ```
 > gotee
 
-00:00:00 PL1 tamago/arm (go1.17.1) • TEE system/monitor (Secure World)
-00:00:00 PL1 loaded applet addr:0x94000000 size:4093296 entry:0x9406e3a4
-00:00:00 PL1 loaded kernel addr:0x80000000 size:3767953 entry:0x8006ce14
-00:00:00 PL1 waiting for applet and kernel
-00:00:00 PL1 starting mode:SYS ns:true sp:0x00000000 pc:0x8006ce14
-00:00:00 PL1 starting mode:USR ns:false sp:0x96000000 pc:0x9406e3a4
-00:00:00 PL1 tamago/arm (go1.17.1) • system/supervisor (Normal World)
-00:00:00 PL1 in Normal World is about to perform DCP key derivation
-00:00:00 PL1 in Normal World successfully used DCP (e777b98dd28a4071a0c94821b7a1a4d1)
-00:00:00 PL1 in Normal World is about to yield back
-00:00:00    r0:00000000  r1:814223f0  r2:00000001  r3:00000000
-00:00:00    r4:00000000  r5:00000000  r6:00000000  r7:00000000
-00:00:00    r8:00000007  r9:00000034 r10:814000f0 r11:802915a9 cpsr:600c01d6 (MON)
-00:00:00   r12:00000000  sp:81441f54  lr:8014bad8  pc:80147ae8 spsr:600c00df (SYS)
-00:00:00 PL1 stopped mode:SYS ns:true sp:0x81441f54 lr:0x8014bad8 pc:0x80147ae8 err:exit
-00:00:00 PL0 tamago/arm (go1.17.1) • TEE user applet (Secure World)
-00:00:00 PL0 obtained 16 random bytes from PL1: 714f378a9733a1a99dcd7faab2fd6936
-00:00:00 PL0 requests echo via RPC: hello
-00:00:00 PL0 received echo via RPC: hello
+00:00:00 SM loaded applet addr:0x9c000000 entry:0x9c072820 size:4942277
+00:00:00 SM loaded kernel addr:0x80000000 entry:0x800710ec size:4616813
+00:00:00 SM waiting for applet and kernel
+00:00:00 SM starting mode:SYS sp:0x00000000 pc:0x800710ec ns:true
+00:00:00 SM starting mode:USR sp:0x9e000000 pc:0x9c072820 ns:false
+00:00:00 tamago/arm (go1.19.4) • system/supervisor (Non-secure)
+00:00:00 supervisor is about to perform DCP key derivation
+00:00:00 supervisor successfully used DCP (aaf81241bc59b59a2652cc1f7a55a181)
+00:00:00 supervisor is about to yield back
+00:00:00    r0:00000000  r1:814263f0  r2:00000001  r3:00000000
+00:00:00    r4:00000000  r5:00000000  r6:00000000  r7:8146bf14
+00:00:00    r8:00000007  r9:0000002b r10:814060f0 r11:80309d89 cpsr:600001d6 (MON)
+00:00:00   r12:00000073  sp:8146bf54  lr:801959c8  pc:80195aa8 spsr:600001df (SYS)
+00:00:00 SM stopped mode:SYS sp:0x8146bf54 lr:0x801959c8 pc:0x80195aa8 ns:true err:exit
+00:00:00 tamago/arm (go1.19.4) • TEE user applet
+00:00:00 applet obtained 16 random bytes from monitor: cbf4d3c519492024336e85dda0e96bd5
+00:00:00 applet requests echo via RPC: hello
+00:00:00 applet received echo via RPC: hello
 ...
-00:00:05 PL0 is about to read PL1 Secure World memory at 0x90010000
-00:00:05    r0:90010000  r1:948220c0  r2:90010000  r3:00000000
-00:00:05    r4:00000000  r5:00000000  r6:00000000  r7:00000000
-00:00:05    r8:00000007  r9:00000044 r10:948000f0 r11:942cba81 cpsr:600c01d7 (ABT)
-00:00:05   r12:00000000  sp:9484ff04  lr:94168868  pc:9401132c spsr:600c00d0 (USR)
-00:00:05 PL1 stopped mode:USR ns:false sp:0x9484ff04 lr:0x94168868 pc:0x9401132c err:ABT
-00:00:05 PL1 loaded kernel addr:0x80000000 size:3767953 entry:0x8006ce14
-00:00:05 PL1 re-launching kernel with TrustZone restrictions
-00:00:05 PL1 starting mode:SYS ns:true sp:0x00000000 pc:0x8006ce14
-00:00:05 PL1 tamago/arm (go1.17.1) • system/supervisor (Normal World)
-00:00:05 PL1 in Normal World is about to perform DCP key derivation
-00:00:05    r0:02280000  r1:814403a0  r2:00000001  r3:00000000
-00:00:05    r4:00000000  r5:00000000  r6:00000000  r7:00000000
-00:00:05    r8:00000007  r9:00000044 r10:814000f0 r11:802915a9 cpsr:200c01d6 (MON)
-00:00:05   r12:00000000  sp:81441f38  lr:80147b14  pc:8001132c spsr:200c00df (SYS)
-00:00:05 PL1 stopped mode:SYS ns:true sp:0x81441f38 lr:0x80147b14 pc:0x8001132c err:DATA_ABORT
-00:00:05 PL1 in Secure World is about to perform DCP key derivation
-00:00:05 PL1 in Secure World World successfully used DCP (e777b98dd28a4071a0c94821b7a1a4d1)
-00:00:05 PL1 says goodbye
+00:00:05 applet is about to read secure memory at 0x98010000
+00:00:06    r0:98010000  r1:9c8240c0  r2:98010000  r3:00000000
+00:00:06    r4:00000000  r5:00000000  r6:00000000  r7:9c86bec8
+00:00:06    r8:00000007  r9:0000003d r10:9c8020f0 r11:9c342f71 cpsr:600001d7 (ABT)
+00:00:06   r12:00000061  sp:9c86bf08  lr:9c1b1e24  pc:9c011330 spsr:600001d0 (USR)
+00:00:06 SM stopped mode:USR sp:0x9c86bf08 lr:0x9c1b1e24 pc:0x9c011330 ns:false err:ABT
+00:00:06 SM re-launching kernel with TrustZone restrictions
+00:00:06 SM loaded kernel addr:0x80000000 entry:0x800710ec size:4616813
+00:00:06 SM starting mode:SYS sp:0x00000000 pc:0x800710ec ns:true
+00:00:06 tamago/arm (go1.19.4) • system/supervisor (Non-secure)
+00:00:06 supervisor is about to perform DCP key derivation
+00:00:06 SM trapped Non-secure data abort pc:0x80011328
+00:00:06 supervisor failed to use DCP (co-processor is not initialized)
+00:00:06 supervisor is about to yield back
+00:00:06    r0:00000000  r1:814263f0  r2:00000001  r3:00000000
+00:00:06    r4:00000000  r5:00000000  r6:00000000  r7:8146bf14
+00:00:06    r8:00000007  r9:0000002b r10:814060f0 r11:80309d89 cpsr:600001d6 (MON)
+00:00:06   r12:00000073  sp:8146bf54  lr:801959c8  pc:80195aa8 spsr:600001df (SYS)
+00:00:06 SM stopped mode:SYS sp:0x8146bf54 lr:0x801959c8 pc:0x80195aa8 ns:true err:exit
+00:00:06 SM in Secure World is about to perform DCP key derivation
+00:00:06 SM in Secure World successfully used DCP (aaf81241bc59b59a2652cc1f7a55a181)
 ```
 
 ## Linux as Main OS

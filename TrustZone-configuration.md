@@ -89,8 +89,9 @@ components:
   * The internal RAM controller (OCRAM) is TrustZone aware and allows access
     configuration.
 
-  * The TrustZone Watchdog (TZ WDOG) allows forced switching from NonSecure
-    World to Secure World, to prevent Denial-of-Service scenarios.
+  * The [TrustZone Watchdog](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/tz.go#L144)
+    (TZ WDOG) allows forced switching from NonSecure World to Secure World,
+    to prevent Denial-of-Service scenarios.
 
 ## Central Security Unit (CSU)
 
