@@ -89,7 +89,7 @@ components:
   * The internal RAM controller (OCRAM) is TrustZone aware and allows access
     configuration.
 
-  * The [TrustZone Watchdog](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/tz.go#L144)
+  * The [TrustZone Watchdog](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go#L146)
     (TZ WDOG) allows forced switching from NonSecure World to Secure World,
     to prevent Denial-of-Service scenarios.
 
@@ -193,9 +193,12 @@ tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 
 This TZASC re-configuration is automatically done by
 [Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
-When a Secure World default for region 0 is not desirable, due to TZASC region size and offset limitations), the
-configuration can be inverted. The GoTEE example [does so](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/tz.go) to grant more than 256MB to NonSecure World memory (assigned to region 0) and
-consequently explicitly setting Secure World and Trusted Applets memory (region 1 and 2).
+When a Secure World default for region 0 is not desirable, due to TZASC region
+size and offset limitations), the configuration can be inverted. The GoTEE
+example [does so](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go)
+to grant more than 256MB to NonSecure World memory (assigned to region 0) and
+consequently explicitly setting Secure World and Trusted Applets memory (region
+1 and 2).
 
 ## OCRAM
 
