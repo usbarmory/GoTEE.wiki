@@ -210,8 +210,8 @@ In TamaGo the internal RAM is used only as default DMA area, rather than
 re-configuring the OCRAM we can simply re-assign the DMA area to external
 memory already protected by the TZASC.
 
-The GoTEE example does so with this memory layout
-[here](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout.go).
+The GoTEE example does so with a basic
+[memory layout](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout_arm.go).
 
 ```go
  dma.Init(SecureDMAStart, SecureDMASize)

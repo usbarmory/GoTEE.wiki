@@ -126,5 +126,5 @@ TrustZone restrictions for Secure World memory (from `0x98000000` to `0xa0000000
 00:04:56    r4:00431000  r5:00000000  r6:00000000  r7:beac1cc0
 00:04:56    r8:00000000  r9:00000000 r10:00431000 r11:00000000 cpsr:600701d6 (MON)
 00:04:56   r12:00431014  sp:beac1cb8  lr:b6e2e47f  pc:004208e4 spsr:60070030 (USR)
-00:04:56 PL1 stopped mode:SVC ns:true sp:0xbeac1cb8 lr:0xb6e2e47f pc:0x004208e4 err:DATA_ABORT
+00:04:56 SM stopped mode:SVC ns:true sp:0xbeac1cb8 lr:0xb6e2e47f pc:0x004208e4 err:DATA_ABORT
 ```

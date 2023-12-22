@@ -24,8 +24,7 @@ The first argument represents the Trusted OS entry point, the second argument is
 [DMA region](https://pkg.go.dev/github.com/usbarmory/tamago/dma#Region)
 set with `Start` and `Size` variables to the physical memory start address and
 size that we want to assign to the main OSt, the GoTEE example implements a
-basic memory layout
-[here](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout.go).
+basic [memory layout](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout_arm.go).
 
 The boolean argument requests NonSecure execution (TrustZone Normal World), it
 also automatically assigns system mode to the execution context processor

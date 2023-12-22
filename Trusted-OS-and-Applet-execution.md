@@ -27,7 +27,7 @@ The first argument represents the applet entry point, the second argument is a
 [DMA region](https://pkg.go.dev/github.com/usbarmory/tamago/dma#Region)
 set with `Start` and `Size` variables to the physical memory start address and
 size that we want to assign to the Trusted Applet, the GoTEE example implements
-a basic memory layout [here](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout.go).
+a basic [memory layout](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout_arm.go).
 
 It is important to note that the `true` boolean argument requests a secure
 execution context (TrustZone Secure World) for the applet.
@@ -73,16 +73,15 @@ Here we can see the GoTEE [example trusted applet](https://github.com/usbarmory/
 running concurrently with the Trusted OS:
 
 ```
-00:00:00 PL1 starting mode:USR ns:false sp:0x00000000 pc:0x8206dab8
-00:00:00 PL0 tamago/arm (go1.16.4) • TEE user applet (Secure World)
-00:00:00 PL0 obtained 16 random bytes from PL1: 2745e86bd483211a7de9672072b01049
-00:00:00 PL0 requests echo via RPC: hello
-00:00:00 PL0 received echo via RPC: hello
-00:00:00 PL0 will sleep for 5 seconds
-00:00:01 PL1 says 1 missisipi
+00:00:00 SM starting mode:USR ns:false sp:0x00000000 pc:0x8206dab8
+00:00:00 applet tamago/arm (go1.16.4) • TEE user applet (Secure World)
+00:00:00 applet obtained 16 random bytes from monitor: 2745e86bd483211a7de9672072b01049
+00:00:00 applet requests echo via RPC: hello
+00:00:00 applet received echo via RPC: hello
+00:00:00 applet will sleep for 5 seconds
+00:00:01 applet says 1 missisipi
 ...
-00:00:05 PL1 says 5 missisipi
-00:00:05 PL0 says 5 missisipi
+00:00:05 applet says 5 missisipi
 ```
 
 Note that on a single core context "concurrent" means that CPU time is yielded
@@ -120,7 +119,7 @@ triggers an invalid memory access to demonstrate its handling, this is what
 happens:
 
 ```
-PL0 is about to read PL1 Secure World memory at 0x90010000
+applet is about to read secure memory at 0x90010000
    r0:90010000  r1:948220c0  r2:90010000  r3:00000000
    r4:00000000  r5:00000000  r6:00000000  r7:00000000
    r8:00000007  r9:00000044 r10:948000f0 r11:942cba81 cpsr:600001d7 (ABT)
