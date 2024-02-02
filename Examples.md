@@ -108,7 +108,7 @@ module:
 root@usbarmory:~# modprobe -r optee
 root@usbarmory:~# modprobe optee
 optee: probing for conduit method.
-00:01:04 TODO: Secure <> NonSecure API
+00:01:04 NonSeureHandler: unimplemented
 optee: api uid mismatch
 optee: probe of firmware:optee failed with error -22
 ```
