@@ -79,9 +79,9 @@ running concurrently with the Trusted OS:
 00:00:00 applet requests echo via RPC: hello
 00:00:00 applet received echo via RPC: hello
 00:00:00 applet will sleep for 5 seconds
-00:00:01 applet says 1 missisipi
+00:00:01 applet says 1 mississippi
 ...
-00:00:05 applet says 5 missisipi
+00:00:05 applet says 5 mississippi
 ```
 
 Note that on a single core context "concurrent" means that CPU time is yielded
