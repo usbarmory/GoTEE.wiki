@@ -55,7 +55,7 @@ The following table summarizes currently supported SoCs and boards.
 Applications using GoTEE
 ========================
 
-* [Armored Witness](https://github.com/transparency-dev/armored-witness) - cross-ecosystem witness network
+* [ArmoredWitness](https://github.com/transparency-dev/armored-witness) - cross-ecosystem witness network
 
 Authors
 =======
