@@ -29,6 +29,7 @@ The tutorial is implemented in the [GoTEE example](https://github.com/usbarmory/
 3. [System Calls](https://github.com/usbarmory/GoTEE/wiki/System-Calls)  
 4. [Main OS execution](https://github.com/usbarmory/GoTEE/wiki/Main-OS-execution)
 5. [TrustZone configuration](https://github.com/usbarmory/GoTEE/wiki/TrustZone-configuration)
+6. [Examples](https://github.com/usbarmory/GoTEE/wiki/Examples)
 
 Examples
 ========
