@@ -1,7 +1,8 @@
 Let us see how two concurrent TamaGo unikernels can be scheduled in domains of
 different privilege level.
 
-> :warning: while in our example the Trusted Applet is also a TamaGo unikernel,
+> [!WARNING]
+> While in our example the Trusted Applet is also a TamaGo unikernel,
 > it can be any application capable of running in user mode and implementing
 > GoTEE API, such as freestanding C or Rust programs.
 

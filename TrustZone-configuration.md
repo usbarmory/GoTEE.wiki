@@ -76,7 +76,8 @@ components:
     as well defining the bus privilege level when memory access is made
     (e.g. is the USB controller seen as a Secure or NonSecure?).
 
-> :warning: an inconsistent CSU configuration would allow protections bypass,
+> [!WARNING]
+> An inconsistent CSU configuration would allow protections bypass,
 > for instance if the NonSecure World is allowed to access a peripheral which
 > can originate Secure accesses then it would be able to execute DMA to Secure
 > World memory. It is therefore vital to understand and configure the CSU
@@ -146,7 +147,8 @@ As an additional example for the i.MX6ULZ we restrict GPIO4 as well as
 [DCP](https://github.com/usbarmory/mxs-dcp) access, to restrict LED use and
 device-unique key derivation only within Secure World.
 
-> :warning: restricting visual feedback, such as LEDs, to Secure World is a convenient way
+> [!NOTE]
+> Restricting visual feedback, such as LEDs, to Secure World is a convenient way
 > to ensure to the user that some action is taking place securely. An example application is
 > secure input (e.g. PIN/passphrase) prompt by Secure World, to exclude any "phishing" by
 > malicious NonSecure code.

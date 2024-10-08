@@ -13,7 +13,8 @@ executable just like we did for the Trusted Applet.
 os, err := monitor.Load(osEntry, osMemory, false)
 ```
 
-> :warning: this step does not necessarily need to be performed by the Trusted
+> [!NOTE]
+> This step does not necessarily need to be performed by the Trusted
 > OS, a first level bootloader could also load the Trusted OS and main OS while
 > booting, without requiring the Trusted OS to do so.
 >
@@ -73,7 +74,8 @@ for i := csu.CSL_MIN; i < csu.CSL_MAX; i++ {
 }
 ```
 
-> :warning: valid TrustZone uses almost certainly require locking down some
+> [!WARNING]
+> Valid TrustZone uses almost certainly require locking down some
 > peripherals, see the [next tutorial](https://github.com/usbarmory/GoTEE/wiki/TrustZone-configuration)
 > for a detailed example.
 

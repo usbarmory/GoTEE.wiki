@@ -79,7 +79,8 @@ the [USB armory Debian base image](https://github.com/usbarmory/usbarmory-debian
 Linux kernel as Main OS in NonSecure World, also only when launched on the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki)
 and through the `linux` command.
 
-> :warning: only USB armory Debian base image releases >= 20211129 are
+> [!NOTE]
+> Only USB armory Debian base image releases >= 20211129 are
 > supported for NonSecure World operation.
 
 Example (Debian image on external microSD card):
