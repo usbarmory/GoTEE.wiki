@@ -119,7 +119,7 @@ activity can be seen in its [log](https://github.com/usbarmory/GoTEE/blob/master
 issued from Secure World.
 
 Using [devmem2](https://raw.githubusercontent.com/hackndev/tools/master/devmem2.c)
-TrustZone restrictions for Secure World memory (from `0x98000000` to `0xa0000000`) can be verified:
+TrustZone restrictions for Secure World memory can be verified:
 
 ```
 # devmem2 0x98000000
