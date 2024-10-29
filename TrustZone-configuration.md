@@ -114,8 +114,8 @@ further restrictions are set:
 ```go
 // grant NonSecure access to all peripherals
 for i := csu.CSL_MIN; i <= csu.CSL_MAX; i++ {
-	csu.SetSecurityLevel(i, 0, csu.SEC_LEVEL_0, false)
-	csu.SetSecurityLevel(i, 1, csu.SEC_LEVEL_0, false)
+	imx6ul.CSU.SetSecurityLevel(i, 0, csu.SEC_LEVEL_0, false)
+	imx6ul.CSU.SetSecurityLevel(i, 1, csu.SEC_LEVEL_0, false)
 }
 ```
 
@@ -130,7 +130,7 @@ allowances are set:
 ```go
 // set all controllers to NonSecure
 for i := csu.SA_MIN; i <= csu.SA_MAX; i++ {
-	csu.SetAccess(i, false, false)
+	imx6ul.CSU.SetAccess(i, false, false)
 }
 ```
 
@@ -158,17 +158,17 @@ security level 4 (exclusive Secure World R/W access):
 
 ```go
 // restrict access to ROMCP
-csu.SetSecurityLevel(13, 0, csu.SEC_LEVEL_4, false)
+imx6ul.CSU.SetSecurityLevel(13, 0, csu.SEC_LEVEL_4, false)
 
 // restrict access to TZASC
-csu.SetSecurityLevel(16, 1, csu.SEC_LEVEL_4, false)
+imx6ul.CSU.SetSecurityLevel(16, 1, csu.SEC_LEVEL_4, false)
 
 // restrict access to LEDs (GPIO4, IOMUXC)
-csu.SetSecurityLevel(2, 1, csu.SEC_LEVEL_4, false)
-csu.SetSecurityLevel(6, 1, csu.SEC_LEVEL_4, false)
+imx6ul.CSU.SetSecurityLevel(2, 1, csu.SEC_LEVEL_4, false)
+imx6ul.CSU.SetSecurityLevel(6, 1, csu.SEC_LEVEL_4, false)
 
 // restrict access to DCP
-csu.SetSecurityLevel(34, 0, csu.SEC_LEVEL_4, false)
+imx6ul.CSU.SetSecurityLevel(34, 0, csu.SEC_LEVEL_4, false)
 ```
 
 Finally we must set the SA for the DCP, as we want it to perform DMA of
@@ -176,7 +176,7 @@ input/output data buffers located in Secure World memory.
 
 ```go
 // set DCP as Secure
-csu.SetAccess(14, true, false)
+imx6ul.CSU.SetAccess(14, true, false)
 ```
 
 ## TZASC
@@ -189,7 +189,7 @@ By default the TZASC sets Secure World exclusive access to the entire memory
 region:
 
 ```go
-tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
+imx6ul.TZASC.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
 ```
 
 This TZASC re-configuration is automatically done by

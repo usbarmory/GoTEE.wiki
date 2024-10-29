@@ -69,8 +69,8 @@ can open it up as follows:
 ```go
 // grant NonSecure access to all peripherals
 for i := csu.CSL_MIN; i < csu.CSL_MAX; i++ {
-	csu.SetSecurityLevel(i, 0, csu.SEC_LEVEL_0, false)
-	csu.SetSecurityLevel(i, 1, csu.SEC_LEVEL_0, false)
+	imx6ul.CSU.SetSecurityLevel(i, 0, csu.SEC_LEVEL_0, false)
+	imx6ul.CSU.SetSecurityLevel(i, 1, csu.SEC_LEVEL_0, false)
 }
 ```
 
@@ -92,7 +92,7 @@ By default the TZASC sets Secure World exclusive access to the entire memory
 TZASC must be reconfigured as follows:
 
 ```go
-tzasc.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
+imx6ul.TZASC.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
 ```
 
 This TZASC re-configuration is automatically done by
