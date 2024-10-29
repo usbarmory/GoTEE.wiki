@@ -52,7 +52,7 @@ The Trusted OS can then inspect the registers and take action as done [here](htt
 	switch num := ctx.A0; num {
 ...
 	case syscall.SYS_WRITE:
-		imx6.UART2.Tx(byte(ctx.R1))
+		print(string(ctx.A1()))
 ```
 
 In TamaGo unikernels the `printk` function must be defined to allow any write
