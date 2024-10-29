@@ -129,7 +129,7 @@ allowances are set:
 
 ```go
 // set all controllers to NonSecure
-for i := csu.SA_MIN; i < csu.SA_MAX; i++ {
+for i := csu.SA_MIN; i <= csu.SA_MAX; i++ {
 	csu.SetAccess(i, false, false)
 }
 ```
