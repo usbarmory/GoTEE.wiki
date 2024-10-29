@@ -31,8 +31,8 @@ The boolean argument requests NonSecure execution (TrustZone Normal World), it
 also automatically assigns system mode to the execution context processor
 state.
 
-We can invoke [Print](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Print)
-to see the initial Main OS state:
+We can invoke [String](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.String)
+to log the initial Main OS state:
 
 ```
  r0:00000000  r1:00000000  r2:00000000  r3:00000000

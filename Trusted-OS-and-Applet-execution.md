@@ -37,8 +37,8 @@ The returned `ta` is a
 [monitor.ExecCtx](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx)
 structure which holds the entire execution context state.
 
-We can invoke [Print](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Print)
-to see the initial applet state:
+We can invoke [String](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.String)
+to log the initial applet state:
 
 ```
  r0:00000000  r1:00000000  r2:00000000  r3:00000000
