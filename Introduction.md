@@ -1,5 +1,3 @@
-# Introduction
-
 This tutorial demonstrates concurrent instantiation of
 [TamaGo](https://github.com/usbarmory/tamago) based unikernels in
 privileged and unprivileged modes, interacting with each other through monitor
@@ -12,9 +10,10 @@ TrustZone Secure World or equivalent isolation technology.
 
 # Privilege levels
 
-The ARM architecture, like most CPUs, provides different privilege levels which
-allow execution of code in an isolated context. This principle is what isolates
-your operating system kernel (e.g. Linux) from let's say your browser.
+The ARM and RISC-V architectures, like most CPUs, provides different privilege
+levels which allow execution of code in an isolated context. This principle is
+what isolates your operating system kernel (e.g. Linux) from let's say your
+browser.
 
 If we look at the following diagram, on a typical Linux installation your
 operating system kernel would run by default in Secure PL1 state, being

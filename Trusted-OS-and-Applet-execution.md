@@ -88,15 +88,15 @@ running concurrently with the Trusted OS:
 Note that on a single core context "concurrent" means that CPU time is yielded
 back to the Trusted OS in PL1 until one of the following conditions arises:
 
-  * the applet triggers an error exception (e.g. invalid memory access)
-  * the applet triggers a supervisor exception (e.g. system call)
-  * a hardware interrupt is received
+  * The applet triggers an error exception (e.g. invalid memory access)
+  * The applet triggers a supervisor exception (e.g. system call)
+  * A hardware interrupt is received
 
 When either of these conditions apply the Trusted OS Go runtime will get the chance to:
 
-  1. schedule goroutines using [runtime.Gosched()](https://golang.org/pkg/runtime/#Gosched)
-  2. serve GoTEE system calls using package [syscall](https://github.com/usbarmory/GoTEE/tree/master/syscall)
-  3. handle exceptions using TamaGo [arm](https://pkg.go.dev/github.com/usbarmory/tamago/arm) package handlers
+  1. Schedule goroutines using [runtime.Gosched()](https://golang.org/pkg/runtime/#Gosched)
+  2. Serve GoTEE system calls using package [syscall](https://github.com/usbarmory/GoTEE/tree/master/syscall)
+  3. Handle exceptions using TamaGo [arm](https://pkg.go.dev/github.com/usbarmory/tamago/arm) package handlers
 
 The [Run](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Run)
 function takes care of all of this automatically, the applet will terminate if
