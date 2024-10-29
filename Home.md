@@ -19,15 +19,11 @@ as well as any operating system capable of running in TrustZone Normal World suc
 Features
 ========
 
-* Isolated execution context in ARM User mode
+* [Isolated execution contexts](https://github.com/usbarmory/GoTEE/wiki/Trusted-OS-and-Applet-execution) for ARM User mode, TrustZone Normal World (NonSecure) or RISC-V Supervisor Mode (S-Mode)
 
-* Isolated execution context under ARM TrustZone Normal World (NonSecure)
+* [Opportunistic soft lockstep for fault detection](https://github.com/usbarmory/GoTEE/wiki/Examples#opportunistic-soft-lockstep)
 
-* Isolated execution context under RISC-V Supervisor Mode (S-Mode)
-
-* Opportunistic soft lockstep for fault detection
-
-* API for Trusted OS implementation (Syscall, JSON-RPC and exception handlers)
+* [API for Trusted OS implementation (Syscall, JSON-RPC and exception handlers)](https://github.com/usbarmory/GoTEE/wiki/System-Calls#gotee-system-calls)
 
 Tutorial
 ========
