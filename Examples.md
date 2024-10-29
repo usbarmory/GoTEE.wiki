@@ -1,9 +1,75 @@
-# Examples
+## Opportunistic soft lockstep
+
+GoTEE supports [lockstep execution](https://github.com/usbarmory/GoTEE/blob/master/monitor/exec_lockstep.go)
+of any deterministic execution context, such a Trusted Applet.
+
+The tandem progression of a Trusted Applet executable allows detection of
+injected or naturally occurred faults.
+
+To achieve this a shadow execution context is paired to the primary one for
+comparison at each monitor call.
+
+All it takes is the definition of a function that re-configures virtual memory
+addressing so that the same applet can be allocated in two separate physical
+memory areas,
+
+The following example uses TamaGo arm package
+[ConfigureMMU](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.ConfigureMMU)
+to support switching:
+
+```go
+	ta, err := monitor.Load(taEntry, taMemory, true)
+...
+	ta.Lockstep = func(shadow bool) {
+		alias := taPrimaryStart
+
+		if shadow {
+			alias = taShadowStart
+		}
+
+		imx6ul.ConfigureMMU(taVirtualStart, taVirtualEnd, alias, arm.MemoryRegion|arm.TTE_AP_011<<10)
+	}
+```
+
+The `lockstep` command in [GoTEE example](https://github.com/usbarmory/GoTEE-example),
+when launched under qemu or on real hardware such as the
+[USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki),
+allows to test lockstep execution with random fault injection.
+
+```
+> lockstep 0.01
+SM loading applet in lockstep shadow memory
+SM loaded applet addr:0x10000000 entry:0x10082658 size:5002440
+SM starting mode:USR sp:0x12000000 pc:0x10082658 ns:false
+tamago/arm • TEE user applet
+applet obtained 16 random bytes from monitor: 2c4337ed2da3d3570d7120d7d52dbda5
+applet requests echo via RPC: hello
+applet received echo via RPC: hello
+applet will sleep for 5 seconds
+applet says 1 mississippi
+applet says 2 mississippi
+!! injecting register fault !!
+SM stopped mode:USR sp:0x11fffdd0 lr:0x101accb4 pc:0x101acbc0 ns:false err:lockstep failure
+   r0:00000002  r1:11ff02a0  r2:00000000  r3:00000002
+   r4:00000000  r5:00000000  r6:00000000  r7:00000001
+   r8:00000001  r9:10365178 r10:10363e00 r11:00000007 cpsr:200001d3 (SVC)
+  r12:584875b0  sp:11fffdd0  lr:101accb4  pc:101acbc0 spsr:200001d0 (USR)
+shadow context:
+   r0:00000003  r1:11ff02a0  r2:00000000  r3:00000002
+   r4:00000000  r5:00000000  r6:00000000  r7:00000001
+   r8:00000001  r9:10365178 r10:10363e00 r11:00000007 cpsr:200001d3 (SVC)
+  r12:584875b0  sp:11fffdd0  lr:101accb4  pc:101acbc0 spsr:200001d0 (USR)
+stack trace:
+  github.com/usbarmory/GoTEE/syscall/syscall_arm.s:37
+  github.com/usbarmory/GoTEE/applet/nanotime_syscall.go:21
+
+```
 
 ## TamaGo unikernel as Main OS
 
 The [GoTEE example](https://github.com/usbarmory/GoTEE-example),
-when launched on real hardware such as the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki),
+when launched under qemu or on real hardware such as the
+[USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki),
 allows to test the restrictions shown in this tutorial and demonstrates NonSecure
 operation, also using a TamaGo unikernel as Main OS, before and after TrustZone
 restrictions are in effect.
@@ -33,8 +99,6 @@ console is as follows:
 
   8. The Trusted OS (S) attempts to use the DCP to derive a key, with success.
 
-Example:
-
 ```
 > gotee
 
@@ -43,7 +107,7 @@ SM loaded kernel addr:0x80000000 entry:0x800710ec size:4616813
 SM waiting for applet and kernel
 SM starting mode:SYS sp:0x00000000 pc:0x800710ec ns:true
 SM starting mode:USR sp:0x9e000000 pc:0x9c072820 ns:false
-tamago/arm (go1.19.4) • system/supervisor (Non-secure)
+tamago/arm • system/supervisor (Non-secure)
 supervisor is about to perform DCP key derivation
 supervisor successfully used DCP (aaf81241bc59b59a2652cc1f7a55a181)
 supervisor is about to yield back
@@ -83,14 +147,14 @@ and through the `linux` command.
 > Only USB armory Debian base image releases >= 20211129 are
 > supported for NonSecure World operation.
 
-Example (Debian image on external microSD card):
+Example for Debian image on external microSD card:
 
 ```
 > linux uSD
 armory-boot: loading configuration at /boot/armory-boot-nonsecure.conf
 ```
 
-Example (Debian image on internal eMMC flash):
+Example for Debian image on internal eMMC flash:
 
 ```
 > linux eMMC
