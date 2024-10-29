@@ -21,7 +21,7 @@ responsible for drivers and exception handling, while all user applications
 (e.g. daemons, shells, programs, etc.) would run in Secure PL0 state (user
 mode).
 
-![PLs](https://documentation-service.arm.com/static/5f8dc044f86e16515cdbc001?token=)
+<img src="https://github.com/usbarmory/GoTEE/wiki/images/diagram.jpg" width="350">
 
 Most architectures provide additional levels of separation, on modern ARM CPUs
 the separation between Non-secure and Secure states is implemented through the
