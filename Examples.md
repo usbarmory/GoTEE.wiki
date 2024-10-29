@@ -18,17 +18,21 @@ The following example uses TamaGo arm package
 to support switching:
 
 ```go
-	ta, err := monitor.Load(taEntry, taMemory, true)
+ta, err := monitor.Load(taEntry, taMemory, true)
 ...
-	ta.Lockstep = func(shadow bool) {
-		alias := taPrimaryStart
+ta.Lockstep = func(shadow bool) {
+	alias := taPrimaryStart
 
-		if shadow {
-			alias = taShadowStart
-		}
-
-		imx6ul.ConfigureMMU(taVirtualStart, taVirtualEnd, alias, arm.MemoryRegion|arm.TTE_AP_011<<10)
+	if shadow {
+		alias = taShadowStart
 	}
+
+	imx6ul.ConfigureMMU(
+		taVirtualStart,
+		taVirtualEnd,
+		alias,
+		arm.MemoryRegion|arm.TTE_AP_011<<10)
+}
 ```
 
 The `lockstep` command in [GoTEE example](https://github.com/usbarmory/GoTEE-example),
