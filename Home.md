@@ -23,7 +23,7 @@ Features
 
 * [Opportunistic soft lockstep for fault detection](https://github.com/usbarmory/GoTEE/wiki/Examples#opportunistic-soft-lockstep)
 
-* [API for Trusted OS implementation (Syscall, JSON-RPC and exception handlers)](https://github.com/usbarmory/GoTEE/wiki/System-Calls#gotee-system-calls)
+* [API for Trusted OS implementation](https://github.com/usbarmory/GoTEE/wiki/System-Calls#gotee-system-calls) (Syscall, JSON-RPC and exception handlers)
 
 Tutorial
 ========
