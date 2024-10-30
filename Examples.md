@@ -11,7 +11,7 @@ comparison at each monitor call.
 
 All it takes is the definition of a function that re-configures virtual memory
 addressing so that the same applet can be allocated in two separate physical
-memory areas,
+memory areas.
 
 The following example uses TamaGo arm package
 [ConfigureMMU](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.ConfigureMMU)
@@ -66,6 +66,8 @@ shadow context:
 stack trace:
   github.com/usbarmory/GoTEE/syscall/syscall_arm.s:37
   github.com/usbarmory/GoTEE/applet/nanotime_syscall.go:21
+
+>
 
 ```
 
