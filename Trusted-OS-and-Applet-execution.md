@@ -33,8 +33,8 @@ a basic [memory layout](https://github.com/usbarmory/GoTEE-example/blob/master/m
 It is important to note that the `true` boolean argument requests a secure
 execution context (TrustZone Secure World) for the applet.
  
-The returned `ta` is a
-[monitor.ExecCtx](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx)
+The returned `ta` is an
+[ExecCtx](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx)
 structure which holds the entire execution context state.
 
 We can invoke [String](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.String)
