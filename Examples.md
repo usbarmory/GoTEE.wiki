@@ -6,32 +6,31 @@ of any deterministic execution context, such a Trusted Applet.
 The tandem progression of a Trusted Applet executable allows detection of
 injected or naturally occurred faults.
 
-To achieve this a shadow execution context is paired to the primary one for
-comparison at each monitor call.
+To achieve this a shadow execution context created with
+[Clone](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Clone)
+can be paired to the primary one for comparison at each monitor call.
 
-All it takes is the definition of a function that re-configures virtual memory
-addressing so that the same applet can be allocated in two separate physical
-memory areas.
+A function to re-configure virtual memory addressing, so that the same applet
+can be allocated in two separate physical memory areas, is also typically
+required.
 
 The following example uses TamaGo arm package
 [ConfigureMMU](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.ConfigureMMU)
-to support switching:
+to support such switching:
 
 ```go
 ta, err := monitor.Load(taEntry, taMemory, true)
 ...
-ta.Lockstep = func(shadow bool) {
-	alias := taPrimaryStart
+ta.Shadow = ta.Clone()
 
-	if shadow {
-		alias = taShadowStart
-	}
+flags := arm.MemoryRegion|arm.TTE_AP_011<<10
 
-	imx6ul.ConfigureMMU(
-		taVirtualStart,
-		taVirtualEnd,
-		alias,
-		arm.MemoryRegion|arm.TTE_AP_011<<10)
+ta.MMU = func() {
+	imx6ul.ConfigureMMU(taVirtualStart, taVirtualEnd, taPrimaryStart, flags)
+}
+
+ta.Shadow.MMU = func() {
+	imx6ul.ConfigureMMU(taVirtualStart, taVirtualEnd, taShadowPrimaryStart, flags)
 }
 ```
 
