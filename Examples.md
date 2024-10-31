@@ -19,10 +19,16 @@ The following example uses TamaGo arm package
 to support such switching:
 
 ```go
+// load primary context
 ta, err := monitor.Load(taEntry, taMemory, true)
+
+// initialize context
 ...
+
+// load shadow context to enable lockstep
 ta.Shadow = ta.Clone()
 
+// define MMU re-configuration functions
 flags := arm.MemoryRegion|arm.TTE_AP_011<<10
 
 ta.MMU = func() {
