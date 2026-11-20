@@ -6,13 +6,15 @@ The GoTEE framework implements concurrent instantiation of
 privileged and unprivileged modes, interacting with each other through monitor
 mode and custom system calls.
 
-With these capabilities GoTEE implements a [TamaGo](https://github.com/usbarmory/tamago)
-based Trusted Execution Environments (TEE), bringing Go memory safety,
-convenience and capabilities to bare metal execution within TrustZone Secure
-World or equivalent isolation technology.
+With these capabilities GoTEE implements a
+[TamaGo](https://github.com/usbarmory/tamago) based Trusted Execution
+Environments (TEE), bringing Go memory safety, convenience and capabilities to
+bare metal execution within ARM TrustZone Secure World or RISC-V Supervisor
+Execution Environments.
 
-GoTEE can supervise pure Go, Rust or C based freestanding Trusted Applets, implementing the GoTEE API,
-as well as any operating system capable of running in TrustZone Normal World such as Linux.
+GoTEE can supervise pure Go, Rust or C based freestanding Trusted Applets,
+implementing the GoTEE API, as well as any operating system capable of running
+in ARM TrustZone Normal World or RISC-V S-mode such as Linux.
 
 <img src="https://github.com/usbarmory/GoTEE/wiki/images/diagram.jpg" width="350">
 
