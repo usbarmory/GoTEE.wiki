@@ -21,7 +21,7 @@ os, err := monitor.Load(osEntry, osCPU, osMemory, false)
 > Also note that a bootloader executable could replace the main OS in the
 > example.
 
-The first argument represents the Trusted OS entry point, the second argument is a
+The first argument represents the Trusted OS entry point, the third argument is a
 [DMA region](https://pkg.go.dev/github.com/usbarmory/tamago/dma#Region)
 set with `Start` and `Size` variables to the physical memory start address and
 size that we want to assign to the main OSt, the GoTEE example implements a

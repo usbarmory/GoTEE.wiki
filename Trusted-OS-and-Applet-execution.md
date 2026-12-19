@@ -24,7 +24,7 @@ it in an execution context as follows:
 ta, err := monitor.Load(taEntry, taCPU, taMemory, true)
 ```
 
-The first argument represents the applet entry point, the second argument is a
+The first argument represents the applet entry point, the third argument is a
 [DMA region](https://pkg.go.dev/github.com/usbarmory/tamago/dma#Region)
 set with `Start` and `Size` variables to the physical memory start address and
 size that we want to assign to the Trusted Applet, the GoTEE example implements

@@ -65,7 +65,7 @@ The [applet](https://pkg.go.dev/github.com/usbarmory/GoTEE/applet)
 package does this automatically [here](https://github.com/usbarmory/GoTEE/blob/master/applet/applet.go):
 
 ```go
-//go:linkname printk runtime.goos.Printk
+//go:linkname printk runtime/goos.Printk
 func printk(c byte) {
 	syscall.Print(c)
 }

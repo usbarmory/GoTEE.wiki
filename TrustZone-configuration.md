@@ -90,7 +90,7 @@ components:
   * The internal RAM controller (OCRAM) is TrustZone aware and allows access
     configuration.
 
-  * The [TrustZone Watchdog](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go#L161)
+  * The [TrustZone Watchdog](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go#L165)
     (TZ WDOG) allows forced switching from NonSecure World to Secure World,
     to prevent Denial-of-Service scenarios.
 
@@ -191,9 +191,6 @@ region:
 ```go
 imx6ul.TZASC.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzc380.SP_NW_RD) | (1 << tzc380.SP_NW_WR))
 ```
-
-This TZASC re-configuration is automatically done by
-[Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
 When a Secure World default for region 0 is not desirable, due to TZASC region
 size and offset limitations), the configuration can be inverted. The GoTEE
