@@ -35,7 +35,7 @@ as follows:
 // func Print(c byte)
 TEXT ·Print(SB),$0-1
 	MOVW	$const_SYS_WRITE, R0
-	MOVB	c+0(FP), R1
+	MOVBU	c+0(FP), R1
 
 	SWI	$0
 
@@ -49,23 +49,23 @@ character to be printed is placed in r1, after this is done the supervisor call
 The Trusted OS can then inspect the registers and take action as done [here](https://github.com/usbarmory/GoTEE/blob/master/monitor/handler.go):
 
 ```go
-	switch num := ctx.A0; num {
+	switch num := ctx.A0(); num {
 ...
 	case syscall.SYS_WRITE:
 		print(string(ctx.A1()))
 ```
 
-In TamaGo unikernels the `printk` function must be defined to allow any write
+In TamaGo unikernels a `printk` function must be defined to allow any write
 to standard output, therefore a user mode TamaGo unikernel simply needs to map
 the [Print](https://pkg.go.dev/github.com/usbarmory/GoTEE/syscall#Print)
-syscall to the `printk` function to have all Go `fmt.Print`,
-`log.Print` and similar functions working as expected.
+syscall to the `printk` function to have all Go `fmt.Print`, `log.Print` and
+similar functions working as expected.
 
 The [applet](https://pkg.go.dev/github.com/usbarmory/GoTEE/applet)
 package does this automatically [here](https://github.com/usbarmory/GoTEE/blob/master/applet/applet.go):
 
 ```go
-//go:linkname printk runtime.printk
+//go:linkname printk runtime.goos.Printk
 func printk(c byte) {
 	syscall.Print(c)
 }

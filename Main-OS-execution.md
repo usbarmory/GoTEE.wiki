@@ -10,7 +10,7 @@ To do so we
 executable just like we did for the Trusted Applet.
 
 ```go
-os, err := monitor.Load(osEntry, osMemory, false)
+os, err := monitor.Load(osEntry, osCPU, osMemory, false)
 ```
 
 > [!NOTE]
@@ -68,7 +68,7 @@ can open it up as follows:
 
 ```go
 // grant NonSecure access to all peripherals
-for i := csu.CSL_MIN; i < csu.CSL_MAX; i++ {
+for i := csu.CSL_MIN; i <= csu.CSL_MAX; i++ {
 	imx6ul.CSU.SetSecurityLevel(i, 0, csu.SEC_LEVEL_0, false)
 	imx6ul.CSU.SetSecurityLevel(i, 1, csu.SEC_LEVEL_0, false)
 }
@@ -92,11 +92,8 @@ By default the TZASC sets Secure World exclusive access to the entire memory
 TZASC must be reconfigured as follows:
 
 ```go
-imx6ul.TZASC.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
+imx6ul.TZASC.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzc380.SP_NW_RD) | (1 << tzc380.SP_NW_WR))
 ```
-
-This TZASC re-configuration is automatically done by
-[Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load) on all NonSecure execution contexts.
 
 Once the NonSecure execution context is set, we can [Run](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#ExecCtx.Run) it:
 

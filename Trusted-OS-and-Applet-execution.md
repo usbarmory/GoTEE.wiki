@@ -21,7 +21,7 @@ memory, we can [Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load
 it in an execution context as follows:
 
 ```go
-ta, err := monitor.Load(taEntry, taMemory, true)
+ta, err := monitor.Load(taEntry, taCPU, taMemory, true)
 ```
 
 The first argument represents the applet entry point, the second argument is a
@@ -109,7 +109,7 @@ overriding the execution context
 with a custom function.
 
 Additionally the TamaGo default exception handler can be overridden
-using the [arm.SetVectorTable](https://pkg.go.dev/github.com/usbarmory/tamago/arm#SetVectorTable)
+using the [CPU.SetVectorTable](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.SetVectorTable)
 function.
 
 The combination of GoTEE and TamaGo APIs give flexibility in implementing a

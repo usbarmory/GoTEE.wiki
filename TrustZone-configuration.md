@@ -42,7 +42,7 @@ To [Load](https://pkg.go.dev/github.com/usbarmory/GoTEE/monitor#Load)
 a NonSecure execution context the `false` boolean argument must be set:
 
 ```go
-os, err := monitor.Load(osEntry, osMemory, false)
+os, err := monitor.Load(osEntry, osCPU, osMemory, false)
 ```
 
 When loading the execution context as NonSecure the processor state is
@@ -53,7 +53,7 @@ If ARM co-processor access is required in NonSecure World, it can be allowed thr
 
 ```go
 // grant access to CP10 and CP11
-imx6.CPU.NonSecureAccessControl(1<<11 | 1<<10)
+imx6ul.ARM.NonSecureAccessControl(1<<11 | 1<<10)
 ```
 
 This execution context, when executed with
@@ -189,7 +189,7 @@ By default the TZASC sets Secure World exclusive access to the entire memory
 region:
 
 ```go
-imx6ul.TZASC.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzasc.SP_NW_RD) | (1 << tzasc.SP_NW_WR))
+imx6ul.TZASC.EnableRegion(1, NonSecureStart, NonSecureSize, (1 << tzc380.SP_NW_RD) | (1 << tzc380.SP_NW_WR))
 ```
 
 This TZASC re-configuration is automatically done by
@@ -198,9 +198,9 @@ This TZASC re-configuration is automatically done by
 When a Secure World default for region 0 is not desirable, due to TZASC region
 size and offset limitations), the configuration can be inverted. The GoTEE
 example [does so](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go)
-to grant more than 256MB to NonSecure World memory (assigned to region 0) and
+to grant more than 256MB to NonSecure World memory (assigned to region 2) and
 consequently explicitly setting Secure World and Trusted Applets memory (region
-1 and 2).
+1 and 3).
 
 ## OCRAM
 
@@ -208,15 +208,21 @@ The internal RAM controller (OCRAM) on the i.MX6 is TrustZone aware, by default
 it allows both Secure and NonSecure access but it can be re-configured for
 exclusive Secure World access.
 
-In TamaGo the internal RAM is used only as default DMA area, rather than
-re-configuring the OCRAM we can simply re-assign the DMA area to external
-memory already protected by the TZASC.
+In TamaGo the internal RAM is used only as default DMA area, the OCRAM can be
+protected or DMA region can be re-assigned to external memory already protected
+by the TZASC.
 
 The GoTEE example does so with a basic
 [memory layout](https://github.com/usbarmory/GoTEE-example/blob/master/mem/layout_arm.go).
 
 ```go
- dma.Init(SecureDMAStart, SecureDMASize)
+dma.Init(SecureDMAStart, SecureDMASize)
+```
+
+Additionally OCRAM TrustsZone support is also enabled:
+
+```go
+imx6ul.SetOCRAMProtection(imx6ul.OCRAM_START)
 ```
 
 # Next

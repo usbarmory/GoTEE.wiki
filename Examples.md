@@ -11,8 +11,7 @@ To achieve this a shadow execution context created with
 can be paired to the primary one for comparison at each monitor call.
 
 A function to re-configure virtual memory addressing, so that the same applet
-can be allocated in two separate physical memory areas, is also typically
-required.
+can be allocated in two separate physical memory areas, is also required.
 
 The following example uses TamaGo arm package
 [ConfigureMMU](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.ConfigureMMU)
@@ -20,7 +19,7 @@ to support such switching:
 
 ```go
 // load primary context
-ta, err := monitor.Load(taEntry, taMemory, true)
+ta, err := monitor.Load(taEntry, taCPU, taMemory, true)
 
 // initialize context
 ...
@@ -32,11 +31,11 @@ ta.Shadow = ta.Clone()
 flags := arm.MemoryRegion|arm.TTE_AP_011<<10
 
 ta.MMU = func() {
-	imx6ul.ConfigureMMU(taVirtualStart, taVirtualEnd, taPrimaryStart, flags)
+	taCPU.ConfigureMMU(taVirtualStart, taVirtualEnd, taPrimaryStart, flags)
 }
 
 ta.Shadow.MMU = func() {
-	imx6ul.ConfigureMMU(taVirtualStart, taVirtualEnd, taShadowPrimaryStart, flags)
+	taCPU.ConfigureMMU(taVirtualStart, taVirtualEnd, taShadowPrimaryStart, flags)
 }
 ```
 
@@ -73,7 +72,6 @@ stack trace:
   github.com/usbarmory/GoTEE/applet/nanotime_syscall.go:21
 
 >
-
 ```
 
 ## TamaGo unikernel as Main OS
@@ -184,7 +182,7 @@ module:
 root@usbarmory:~# modprobe -r optee
 root@usbarmory:~# modprobe optee
 optee: probing for conduit method.
-  NonSeureHandler: unimplemented
+  NonSecureHandler: unimplemented
 optee: api uid mismatch
 optee: probe of firmware:optee failed with error -22
 ```
